@@ -41,7 +41,8 @@ import {
   AlertTriangle,
   Package,
   Mail,
-  ArrowLeftRight
+  ArrowLeftRight,
+  MapPin
 } from 'lucide-react';
 import API_URL from '../../config';
 import executiveApi, { getStoredExecToken } from '../../api/executiveAxios';
@@ -57,6 +58,7 @@ import ExecutiveExportBuilderModal from './ExecutiveExportBuilderModal';
 import ExecutiveDataTable from './ExecutiveDataTable';
 import ExecutiveEntityDetailModal from './ExecutiveEntityDetailModal';
 import ExecutiveFinanceTab from './ExecutiveFinanceTab';
+import ExecutiveMapTab from './ExecutiveMapTab';
 
 const SOCKET_URL = API_URL.startsWith('http')
   ? API_URL.replace(/\/api\/?$/, '')
@@ -93,7 +95,8 @@ const TABS = [
   { id: 'rcp', label: 'Zespół i Projekty', icon: Clock },
   { id: 'warranty', label: 'Serwis i Gwarancje', icon: Shield },
   { id: 'fleet', label: 'Flota i Mobilność', icon: Truck },
-  { id: 'finance', label: 'Finanse i Wyceny', icon: Wallet }
+  { id: 'finance', label: 'Finanse i Wyceny', icon: Wallet },
+  { id: 'map', label: 'Mapa i Regiony', icon: MapPin }
 ];
 
 const tooltipStyle = {
@@ -1575,6 +1578,15 @@ const ExecutivePortalPage = () => {
                 data={data}
                 onRefresh={fetchOverview}
                 onInspectOrder={(o) => handleInspectRow(o, 'order')}
+              />
+            )}
+
+            {/* =============================================================== */}
+            {/* ZAKŁADKA 7: MAPA I REGIONY (TYLKO ODCZYT)                       */}
+            {/* =============================================================== */}
+            {activeTab === 'map' && (
+              <ExecutiveMapTab
+                onOpenEntity={(type, id) => handleInspectRow({ id }, type)}
               />
             )}
           </>

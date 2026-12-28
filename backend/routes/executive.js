@@ -12,6 +12,9 @@ import AuditLog from '../models/AuditLog.js';
 import LoginHistory from '../models/LoginHistory.js';
 import AppNotification from '../models/AppNotification.js';
 import ChatMessage from '../models/ChatMessage.js';
+import Order from '../models/Order.js';
+import Client from '../models/Client.js';
+import Product from '../models/Product.js';
 import logger from '../utils/logger.js';
 import { getIO, getUserSocketId } from '../utils/socket.js';
 import { sendDirectEmail } from '../services/emailService.js';
@@ -499,6 +502,71 @@ router.get('/overview', executiveProtect, async (req, res) => {
   } catch (err) {
     logger.error('[Executive Overview Error] ' + err.message);
     return res.status(500).json({ message: 'Błąd generowania danych analitycznych Panelu Zarządu.' });
+  }
+});
+
+// =========================================================================
+// DANE MAPY (TYLKO ODCZYT) — ZLECENIA Z WSPÓŁRZĘDNYMI, PRODUKTY I KLIENCI
+// =========================================================================
+router.get('/map-data', executiveProtect, async (_req, res) => {
+  try {
+    const [ordersRaw, clientsRaw, productsRaw] = await Promise.all([
+      Order.findAll({
+        order: [['created_at', 'DESC']],
+        raw: true
+      }),
+      Client.findAll({
+        where: { active: true },
+        order: [['created_at', 'DESC']],
+        raw: true
+      }),
+      Product.findAll({
+        attributes: ['id', 'order_id', 'name', 'serial_number', 'status'],
+        raw: true
+      })
+    ]);
+
+    const clientsById = new Map();
+    const orderCountByClient = new Map();
+    for (const c of clientsRaw) {
+      clientsById.set(c.id, c);
+      orderCountByClient.set(c.id, 0);
+    }
+
+    for (const o of ordersRaw) {
+      if (o.client_id && orderCountByClient.has(o.client_id)) {
+        orderCountByClient.set(o.client_id, orderCountByClient.get(o.client_id) + 1);
+      }
+      if (o.recipient_id && o.recipient_id !== o.client_id && orderCountByClient.has(o.recipient_id)) {
+        orderCountByClient.set(o.recipient_id, orderCountByClient.get(o.recipient_id) + 1);
+      }
+    }
+
+    const productsByOrder = new Map();
+    for (const p of productsRaw) {
+      if (!p.order_id) continue;
+      if (!productsByOrder.has(p.order_id)) productsByOrder.set(p.order_id, []);
+      productsByOrder.get(p.order_id).push(p);
+    }
+
+    const orders = ordersRaw
+      .filter((o) => o.coordinate_x != null && o.coordinate_y != null)
+      .map((o) => ({
+        ...o,
+        client: o.client_id ? clientsById.get(o.client_id) || null : null,
+        recipient: o.recipient_id ? clientsById.get(o.recipient_id) || null : null,
+        products: productsByOrder.get(o.id) || []
+      }));
+
+    const clients = clientsRaw.map((c) => ({
+      ...c,
+      orderCount: orderCountByClient.get(c.id) || 0
+    }));
+
+    return res.json({ orders, clients });
+  } catch (err) {
+    logger.error('[Executive Map Data Error] ' + err.message);
+    return res.status(500).json({ message: 'Błąd pobierania danych mapy dla Panelu Zarządu.' });
   }
 });
 
