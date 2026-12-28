@@ -1,0 +1,252 @@
+[
+  {
+    "code": "EN50126",
+    "label": "EN 50126 - RAMS (system)",
+    "phases": [
+      {
+        "folder_name": "Faza1 — Koncepcja systemu",
+        "docs": [
+          {"name": "Koncepcja systemu", "type": "T - Dokumenty techniczne"}
+        ]
+      },
+      {
+        "folder_name": "Faza2 — Definicja systemu i warunki stosowania",
+        "docs": [
+          {"name": "Definicja systemu", "type": "T - Dokumenty techniczne"},
+          {"name": "Plan RAM", "type": "P - Dokumenty projektu"},
+          {"name": "Plan bezpieczeństwa", "type": "S - Dokumenty bezpieczeństwa"}
+        ]
+      },
+      {
+        "folder_name": "Faza3 — Analiza ryzyka",
+        "docs": [
+          {"name": "Ocena ryzyka", "type": "S - Dokumenty bezpieczeństwa"},
+          {"name": "Rejestr zagrożeń", "type": "S - Dokumenty bezpieczeństwa"},
+          {"name": "Zaktualizowany plan bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany plan RAM (jeśli dotyczy)", "type": "P - Dokumenty projektu", "conditional": true},
+          {"name": "Ustanowienie niezależnego planu oceny bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true}
+        ]
+      },
+      {
+        "folder_name": "Faza4 — Wymagania systemowe",
+        "docs": [
+          {"name": "Specyfikacja wymagań systemowych RAMS", "type": "T - Dokumenty techniczne"},
+          {"name": "Warunki stosowania związane z bezpieczeństwem (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany rejestr zagrożeń (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany plan bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany plan RAM (jeśli dotyczy)", "type": "P - Dokumenty projektu", "conditional": true},
+          {"name": "Raport z walidacji obejmujący fazy 1-4", "type": "R - Raporty / sprawozdania"},
+          {"name": "Plan walidacji RAM dla kolejnych faz", "type": "P - Dokumenty projektu"},
+          {"name": "Plan walidacji bezpieczeństwa dla kolejnych faz", "type": "S - Dokumenty bezpieczeństwa"}
+        ]
+      },
+      {
+        "folder_name": "Faza5 — Architektura systemu",
+        "docs": [
+          {"name": "Architektura systemu (podział na podsystemy, specyfikacje interfejsów, analiza zagrożeń)", "type": "T - Dokumenty techniczne"},
+          {"name": "Przypisanie specyfikacji wymagań RAMS podsystemom i/lub komponentom", "type": "T - Dokumenty techniczne"},
+          {"name": "Kryteria akceptacji oraz procesy i procedury wykazywania spełnienia wymagań i akceptacji", "type": "T - Dokumenty techniczne"},
+          {"name": "Zaktualizowany plan bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany plan RAM (jeśli dotyczy)", "type": "P - Dokumenty projektu", "conditional": true},
+          {"name": "Zaktualizowany plan walidacji RAM (jeśli dotyczy)", "type": "P - Dokumenty projektu", "conditional": true},
+          {"name": "Zaktualizowany plan walidacji bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowane warunki stosowania związane z bezpieczeństwem (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany rejestr zagrożeń (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true}
+        ]
+      },
+      {
+        "folder_name": "Faza6 — Projektowanie i wdrożenie",
+        "docs": [
+          {"name": "Analiza RAM", "type": "R - Raporty / sprawozdania"},
+          {"name": "Analiza zagrożeń", "type": "R - Raporty / sprawozdania"},
+          {"name": "Zaktualizowane warunki stosowania związane z bezpieczeństwem (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany rejestr zagrożeń (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Procedury instalacji i uruchomienia", "type": "T - Dokumenty techniczne"},
+          {"name": "Procedury eksploatacji i utrzymania", "type": "T - Dokumenty techniczne"},
+          {"name": "Środki szkoleniowe", "type": "T - Dokumenty techniczne"},
+          {"name": "Plan(-y) dalszych zadań w cyklu życia", "type": "P - Dokumenty projektu"},
+          {"name": "Zaktualizowany plan RAM (jeśli dotyczy)", "type": "P - Dokumenty projektu", "conditional": true},
+          {"name": "Zaktualizowany plan bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany plan walidacji RAM (jeśli dotyczy)", "type": "P - Dokumenty projektu", "conditional": true},
+          {"name": "Zaktualizowany plan walidacji bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Dowód bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true}
+        ]
+      },
+      {
+        "folder_name": "Faza7 — Produkcja",
+        "docs": [
+          {"name": "Raporty z zapewnienia jakości (proces produkcyjny i środki dla RAMS)", "type": "R - Raporty / sprawozdania"},
+          {"name": "Raporty z inspekcji i badań", "type": "R - Raporty / sprawozdania"},
+          {"name": "Ustalenia dotyczące obchodzenia się z wyrobami i logistyki", "type": "P - Dokumenty projektu"},
+          {"name": "Zaktualizowany rejestr zagrożeń (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowane warunki stosowania związane z bezpieczeństwem (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany dowód bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany plan RAM (jeśli dotyczy)", "type": "P - Dokumenty projektu", "conditional": true},
+          {"name": "Zaktualizowany plan bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany plan walidacji RAM (jeśli dotyczy)", "type": "P - Dokumenty projektu", "conditional": true},
+          {"name": "Zaktualizowany plan walidacji bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true}
+        ]
+      },
+      {
+        "folder_name": "Faza8 — Instalacja",
+        "docs": [
+          {"name": "Dokumentacja instalacyjna", "type": "T - Dokumenty techniczne"},
+          {"name": "Raport z integracji (jeśli dotyczy)", "type": "R - Raporty / sprawozdania", "conditional": true},
+          {"name": "Działania podjęte w celu usunięcia awarii i niezgodności", "type": "R - Raporty / sprawozdania"},
+          {"name": "Ustalenia dotyczące wsparcia systemu", "type": "P - Dokumenty projektu"},
+          {"name": "Zaktualizowany rejestr zagrożeń (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowane warunki stosowania związane z bezpieczeństwem (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany dowód bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany plan RAM (jeśli dotyczy)", "type": "P - Dokumenty projektu", "conditional": true},
+          {"name": "Zaktualizowany plan bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany plan walidacji RAM (jeśli dotyczy)", "type": "P - Dokumenty projektu", "conditional": true},
+          {"name": "Zaktualizowany plan walidacji bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true}
+        ]
+      },
+      {
+        "folder_name": "Faza9 — Odbiór systemu",
+        "docs": [
+          {"name": "Raport z walidacji RAM", "type": "R - Raporty / sprawozdania"},
+          {"name": "Raport z walidacji bezpieczeństwa", "type": "R - Raporty / sprawozdania"},
+          {"name": "Zaktualizowany rejestr zagrożeń (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany plan bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowany dowód bezpieczeństwa (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowane warunki stosowania związane z bezpieczeństwem (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Proces pozyskiwania i sprawdzania danych eksploatacyjnych", "type": "P - Dokumenty projektu"}
+        ]
+      },
+      {
+        "folder_name": "Faza10 — Akceptacja systemu",
+        "docs": [
+          {"name": "Raport z niezależnej oceny bezpieczeństwa (jeśli dotyczy)", "type": "R - Raporty / sprawozdania", "conditional": true},
+          {"name": "Zatwierdzenie warunków stosowania związanych z bezpieczeństwem (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Protokół zdawczo-odbiorczy", "type": "P - Dokumenty projektu"}
+        ]
+      },
+      {
+        "folder_name": "Faza11 — Eksploatacja, utrzymanie i monitorowanie wydajności",
+        "docs": [
+          {"name": "Zaktualizowana dokumentacja systemu i dokumentacja pomocnicza (jeśli dotyczy)", "type": "T - Dokumenty techniczne", "conditional": true},
+          {"name": "Plany i zapisy do śledzenia zadań RAMS podjętych w tej fazie cyklu życia", "type": "P - Dokumenty projektu"},
+          {"name": "Raporty z analiz i oszacowań wydajności RAMS", "type": "R - Raporty / sprawozdania"},
+          {"name": "Zidentyfikowane rekomendacje i rejestr związanych z nimi decyzji", "type": "P - Dokumenty projektu"},
+          {"name": "Zaktualizowany eksploatacyjny rejestr zagrożeń (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Żądania zmian wraz z analizami wpływu (potrzeby ponownego stosowania cykli życia systemu)", "type": "P - Dokumenty projektu"},
+          {"name": "Zaktualizowane specyfikacje projektowe i specyfikacje wymagań (jeśli dotyczy)", "type": "T - Dokumenty techniczne", "conditional": true},
+          {"name": "Zaktualizowany dowód bezpieczeństwa systemu (modyfikacje projektu i/lub analizy ryzyka) (jeśli dotyczy)", "type": "S - Dokumenty bezpieczeństwa", "conditional": true},
+          {"name": "Zaktualizowane plany i procesy eksploatacji i utrzymania", "type": "P - Dokumenty projektu"}
+        ]
+      }
+    ]
+  },
+  {
+    "code": "EN50716",
+    "label": "EN 50716 - oprogramowanie",
+    "phases": [
+      {
+        "folder_name": "SWFaza1 — Planowanie oprogramowania",
+        "docs": [
+          {"name": "Plan zapewnienia jakości oprogramowania", "type": "P - Dokumenty projektu"},
+          {"name": "Raport z weryfikacji planów oprogramowania", "type": "R - Raporty / sprawozdania"},
+          {"name": "Plan zarządzania konfiguracjami", "type": "P - Dokumenty projektu"},
+          {"name": "Plan weryfikacji oprogramowania", "type": "P - Dokumenty projektu"},
+          {"name": "Plan walidacji oprogramowania", "type": "P - Dokumenty projektu"}
+        ]
+      },
+      {
+        "folder_name": "SWFaza2 — Wymagania na oprogramowanie systemu",
+        "docs": [
+          {"name": "Specyfikacja wymagań na oprogramowanie systemu", "type": "T - Dokumenty techniczne"},
+          {"name": "Specyfikacja testów oprogramowania systemu", "type": "T - Dokumenty techniczne"},
+          {"name": "Raport z weryfikacji wymagań na oprogramowanie systemu", "type": "R - Raporty / sprawozdania"}
+        ]
+      },
+      {
+        "folder_name": "SWFaza3 — Architektura oprogramowania systemu",
+        "docs": [
+          {"name": "Architektura oprogramowania systemu", "type": "T - Dokumenty techniczne"},
+          {"name": "Architektura transmisji", "type": "T - Dokumenty techniczne"},
+          {"name": "Specyfikacja testów oprogramowania systemu", "type": "T - Dokumenty techniczne"},
+          {"name": "Raport z weryfikacji architektury oprogramowania systemu", "type": "R - Raporty / sprawozdania"}
+        ]
+      },
+      {
+        "folder_name": "SWFaza4 — Projektowanie komponentów (Component design)",
+        "docs": [
+          {"name": "Software Component Design Specification (S) - architektura + specyfikacja wymagań", "type": "A - Oprogramowanie"},
+          {"name": "Software Component Test Specification (S) - specyfikacja testów oprogramowania", "type": "A - Oprogramowanie"},
+          {"name": "Software Component Design Verification Report (S) - weryfikacja wymagań", "type": "A - Oprogramowanie"},
+          {"name": "Software Component Design Verification Report (S) - weryfikacja architektury", "type": "A - Oprogramowanie"},
+          {"name": "Software Component Design Specification (P) - architektura + specyfikacja wymagań", "type": "A - Oprogramowanie"},
+          {"name": "Software Component Test Specification (P) - specyfikacja testów oprogramowania", "type": "A - Oprogramowanie"},
+          {"name": "Software Component Design Verification Report (P) - weryfikacja wymagań", "type": "A - Oprogramowanie"},
+          {"name": "Software Component Design Verification Report (P) - weryfikacja architektury", "type": "A - Oprogramowanie"}
+        ]
+      },
+      {
+        "folder_name": "SWFaza5 — Implementacja i testowanie komponentów",
+        "docs": [
+          {"name": "Software Source Code and supporting documentation (S)", "type": "A - Oprogramowanie"},
+          {"name": "Software Component Test Report (S)", "type": "A - Oprogramowanie"},
+          {"name": "Software Source Code Verification Report (S)", "type": "A - Oprogramowanie"},
+          {"name": "Software Source Code and supporting documentation (P)", "type": "A - Oprogramowanie"},
+          {"name": "Software Component Test Report (P)", "type": "A - Oprogramowanie"},
+          {"name": "Software Source Code Verification Report (P)", "type": "A - Oprogramowanie"}
+        ]
+      },
+      {
+        "folder_name": "SWFaza6 — Integracja",
+        "docs": [
+          {"name": "Software Integration Test Report (S)", "type": "A - Oprogramowanie"},
+          {"name": "Software/Hardware Integration Test Report (S)", "type": "A - Oprogramowanie"},
+          {"name": "Software Integration Verification Report (S)", "type": "A - Oprogramowanie"},
+          {"name": "Software Integration Test Report (P)", "type": "A - Oprogramowanie"},
+          {"name": "Software/Hardware Integration Test Report (P)", "type": "A - Oprogramowanie"},
+          {"name": "Software Integration Verification Report (P)", "type": "A - Oprogramowanie"}
+        ]
+      },
+      {
+        "folder_name": "SWFaza7 — Testowanie ogólne oprogramowania",
+        "docs": [
+          {"name": "Overall Software Test Report", "type": "A - Oprogramowanie"},
+          {"name": "Software Validation Report", "type": "A - Oprogramowanie"},
+          {"name": "Tools Validation Report", "type": "A - Oprogramowanie"},
+          {"name": "Release Note", "type": "P - Dokumenty projektu"}
+        ]
+      },
+      {
+        "folder_name": "SWFaza8 — Systemy konfigurowane danymi aplikacyjnymi",
+        "docs": [
+          {"name": "Application Requirement Specification", "type": "A - Oprogramowanie"},
+          {"name": "Application Preparation Plan", "type": "P - Dokumenty projektu"},
+          {"name": "Application Test Specification", "type": "A - Oprogramowanie"},
+          {"name": "Application Architecture and Design", "type": "A - Oprogramowanie"},
+          {"name": "Application Preparation Verification Report", "type": "R - Raporty / sprawozdania"},
+          {"name": "Application Test Report", "type": "R - Raporty / sprawozdania"},
+          {"name": "Source Code of Application Data", "type": "A - Oprogramowanie"},
+          {"name": "Application Data Verification Report", "type": "R - Raporty / sprawozdania"},
+          {"name": "Application Integration Test Specification", "type": "A - Oprogramowanie"},
+          {"name": "Application Integration Test Report", "type": "A - Oprogramowanie"},
+          {"name": "Application Release Note", "type": "P - Dokumenty projektu"}
+        ]
+      },
+      {
+        "folder_name": "SWFaza9 — Wdrożenie oprogramowania",
+        "docs": [
+          {"name": "Software Deployment Manual", "type": "T - Dokumenty techniczne"},
+          {"name": "Deployment Records", "type": "P - Dokumenty projektu"},
+          {"name": "Deployment Verification Report", "type": "R - Raporty / sprawozdania"}
+        ]
+      },
+      {
+        "folder_name": "SWFaza10 — Utrzymanie oprogramowania",
+        "docs": [
+          {"name": "Software Maintenance Plan", "type": "P - Dokumenty projektu"},
+          {"name": "Software Change Records", "type": "P - Dokumenty projektu"},
+          {"name": "Software Maintenance Records", "type": "P - Dokumenty projektu"},
+          {"name": "Software Maintenance Verification Report", "type": "R - Raporty / sprawozdania"}
+        ]
+      }
+    ]
+  }
+]

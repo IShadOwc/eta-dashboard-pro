@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-primary-50: #fff8f3;
+  --color-primary-100: #ffeede;
+  --color-primary-200: #ffd8ba;
+  --color-primary-300: #ffbc8c;
+  --color-primary-400: #ff9852;
+  --color-primary-500: #ff7f1f;
+  --color-primary-600: #f06406;
+  --color-primary-700: #c74d06;
+  --color-primary-800: #9e3d0d;
+  --color-primary-900: #7f340f;
+}
+
+/* Globalne płynne przejścia motywu i czcionki */
+html {
+  transition: font-size 0.3s ease-in-out;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Wymuszamy równe przejście kolorów na absolutnie wszystkich elementach */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 300ms;
+  transition-timing-function: ease;
+}
+
+/* docx-preview styling for 1:1 Word display */
+.docx-render-container .docx-wrapper {
+  background: transparent !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 24px !important;
+}
+.docx-render-container .docx-wrapper > section.docx {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.35) !important;
+  margin-bottom: 24px !important;
+  background: white !important;
+  color: black !important;
+  box-sizing: border-box !important;
+}
+
+.react-resizable-handle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+  z-index: 50;
+  background-image: none !important;
+}
+
+.react-resizable-handle::after {
+  content: '';
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 10px;
+  height: 10px;
+  border-right: 3px solid #3b82f6;
+  border-bottom: 3px solid #3b82f6;
+  border-radius: 1px;
+}
+
+.dark .react-resizable-handle::after {
+  border-right: 3px solid #60a5fa;
+  border-bottom: 3px solid #60a5fa;
+}
+
+/* Tiptap Table Styles */
+.tiptap table {
+  border-collapse: collapse;
+  margin: 0;
+  overflow: hidden;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.tiptap table td,
+.tiptap table th {
+  border: 1px solid #d4d4d8;
+  box-sizing: border-box;
+  min-width: 1em;
+  padding: 6px 8px;
+  position: relative;
+  vertical-align: top;
+}
+
+.tiptap table th {
+  background-color: #f4f4f5;
+  font-weight: bold;
+  text-align: left;
+}
+
+.dark .tiptap table td,
+.dark .tiptap table th {
+  border-color: #52525b;
+}
+
+.dark .tiptap table th {
+  background-color: #27272a;
+}
+
+/* Tiptap Task List Styles */
+ul[data-type="taskList"] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul[data-type="taskList"] p {
+  margin: 0;
+}
+
+ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+ul[data-type="taskList"] li > label {
+  flex: 0 0 auto;
+  margin-right: 0.5rem;
+  margin-top: 0.125rem;
+  user-select: none;
+}
+
+ul[data-type="taskList"] li > div {
+  flex: 1 1 auto;
+}
+
+/* Custom Checkbox Styling inside Tiptap */
+.tiptap ul[data-type="taskList"] input[type="checkbox"] {
+  appearance: none;
+  background-color: transparent;
+  margin: 0;
+  margin-top: 0.15em;
+  font: inherit;
+  color: currentColor;
+  width: 1.15em;
+  height: 1.15em;
+  border: 2px solid #d4d4d8;
+  border-radius: 0.25em;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.dark .tiptap ul[data-type="taskList"] input[type="checkbox"] {
+  border-color: #52525b;
+}
+
+.tiptap ul[data-type="taskList"] input[type="checkbox"]::before {
+  content: "";
+  width: 0.65em;
+  height: 0.65em;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+  background-color: white;
+  transition: transform 0.2s ease-in-out;
+}
+
+.tiptap ul[data-type="taskList"] input[type="checkbox"]:checked {
+  background-color: #f06406; /* primary-600 */
+  border-color: #f06406;
+}
+
+.tiptap ul[data-type="taskList"] input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+.tiptap ul[data-type="taskList"] li[data-checked="true"] > div {
+  text-decoration: line-through;
+  color: #a1a1aa; /* text-neutral-400 */
+}
+
+.dark .tiptap ul[data-type="taskList"] li[data-checked="true"] > div {
+  color: #52525b; /* text-neutral-600 */
+}
+
+/* Chat indicators and pulsating avatar animations */
+@keyframes avatar-pulse-ring {
+  0% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7);
+  }
+  70% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 10px rgba(249, 115, 22, 0);
+  }
+  100% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
+  }
+}
+
+.animate-avatar-ring {
+  animation: avatar-pulse-ring 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Custom sleek scrollbar for modals, drawers and dropdowns */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.35);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.55);
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Hide scrollbars cleanly (used for filter pills, horizontal chips) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================================
+   5 ODRĘBNYCH PARADYGMATÓW FORMULARZY I OKIENEK MODUŁU GWARANCJI
+   ========================================================================= */
+
+/* Opcja 2: Stanowisko pracy (Helpdesk / Zendesk) — czysty boczny dok operacyjny */
+.warranty-modal-theme-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.warranty-modal-theme-workspace select,
+.warranty-modal-theme-workspace textarea {
+  border-radius: 0.5rem !important;
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04) !important;
+}
+.dark .warranty-modal-theme-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dark .warranty-modal-theme-workspace select,
+.dark .warranty-modal-theme-workspace textarea {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+.warranty-modal-theme-workspace label {
+  font-size: 10.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  font-weight: 700 !important;
+}
+
+/* Opcja 3: Prosty i zadaniowy (Kreator) — duże, przestronne, przyjazne pola i zaokrąglone przyciski */
+.warranty-modal-theme-simple input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.warranty-modal-theme-simple select,
+.warranty-modal-theme-simple textarea {
+  border-radius: 1rem !important;
+  padding-top: 0.65rem !important;
+  padding-bottom: 0.65rem !important;
+  padding-left: 0.9rem !important;
+  padding-right: 0.9rem !important;
+  font-size: 0.85rem !important;
+  border-width: 2px !important;
+}
+.warranty-modal-theme-simple label {
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  margin-bottom: 0.35rem !important;
+}
+
+/* Opcja 4: Tablica i Teczka Sprawy (Notion / Dokument) — styl oficjalnego arkusza akt */
+.warranty-modal-theme-board input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.warranty-modal-theme-board select,
+.warranty-modal-theme-board textarea {
+  border-radius: 0.375rem !important;
+  background-color: #ffffff !important;
+  border-color: #d6d3d1 !important;
+}
+.dark .warranty-modal-theme-board input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dark .warranty-modal-theme-board select,
+.dark .warranty-modal-theme-board textarea {
+  background-color: #1c1917 !important;
+  border-color: #44403c !important;
+}
+
+/* Opcja 5: Kompaktowy / Tabela Pro (Konsola ERP) — ostre krawędzie, gęsta siatka, techniczny font */
+.warranty-modal-theme-compact,
+.warranty-modal-theme-compact * {
+  border-radius: 0.2rem !important;
+}
+.warranty-modal-theme-compact input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.warranty-modal-theme-compact select,
+.warranty-modal-theme-compact textarea {
+  padding-top: 0.28rem !important;
+  padding-bottom: 0.28rem !important;
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+  font-size: 11px !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  background-color: #ffffff !important;
+  border-color: #94a3b8 !important;
+}
+.dark .warranty-modal-theme-compact input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dark .warranty-modal-theme-compact select,
+.dark .warranty-modal-theme-compact textarea {
+  background-color: #09090b !important;
+  border-color: #3f3f46 !important;
+}
+.warranty-modal-theme-compact label {
+  font-size: 9.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  font-weight: 800 !important;
+  margin-bottom: 2px !important;
+}
+
+/* Opcja 6: Asystent Smart Focus (Guided / 100% User-Friendly) — spokojne, czytelne pola o wysokim kontraście */
+.warranty-modal-theme-guided input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.warranty-modal-theme-guided select,
+.warranty-modal-theme-guided textarea {
+  border-radius: 1rem !important;
+  padding-top: 0.65rem !important;
+  padding-bottom: 0.65rem !important;
+  padding-left: 0.95rem !important;
+  padding-right: 0.95rem !important;
+  font-size: 0.85rem !important;
+  background-color: #fafaf9 !important;
+  border-color: #d6d3d1 !important;
+}
+.warranty-modal-theme-guided input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.warranty-modal-theme-guided select:focus,
+.warranty-modal-theme-guided textarea:focus {
+  background-color: #ffffff !important;
+  border-color: #0d9488 !important;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14) !important;
+}
+.dark .warranty-modal-theme-guided input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dark .warranty-modal-theme-guided select,
+.dark .warranty-modal-theme-guided textarea {
+  background-color: #1c1917 !important;
+  border-color: #44403c !important;
+}
+.warranty-modal-theme-guided label {
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  margin-bottom: 0.35rem !important;
+}

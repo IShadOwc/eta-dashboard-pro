@@ -1,0 +1,73 @@
+# ==============================================================================
+# ETA Dashboard Pro — .gitignore
+# ==============================================================================
+
+# Environment & Secrets (NEVER commit real credentials)
+.env
+.env.local
+.env.*.local
+!.env.example
+!frontend/.env.development
+!frontend/.env.production
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*credentials*.json
+*secret*.json
+
+# Database Dumps & Encrypted Backups
+*.sql
+*.sql.gz
+*.sql.enc
+*.enc
+*.sqlite
+*.sqlite3
+*.db
+backend/backups/
+**/backups/
+
+# Runtime Uploads, Trash & Logs
+backend/uploads/
+backend/trash/
+rcp-backend/uploads/
+warranty-backend/uploads/
+baza-backend/uploads/
+**/uploads/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+.cache/
+
+# Temporary, Scratch & Backup Source Files
+*.bak
+*.tmp
+*.swp
+*~
+frontend/scratch/
+Test_*.docx
+backend/test.js
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

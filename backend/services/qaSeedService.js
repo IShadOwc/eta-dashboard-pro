@@ -1,0 +1,213 @@
+/**
+ * Automatyczny, jednorazowy import bazy danych Sowa QA (sowa_seed_data.json)
+ * oraz załączników (_seed_sowa/) do tabel MySQL qa_* podczas startu backendu.
+ * Idempotentny: jeśli projekt "Sowa – Iteracja 6" już istnieje, pomija import.
+ */
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import {
+  QaProject, QaSoftwareVersion, QaTestCase, QaTestRun, QaDefect,
+  QaDefectHistory, QaTestRunDefect, QaLogSection, QaAttachment, QaDefinition,
+} from '../models/QaModels.js';
+import sowaSeedData from './sowaSeedData.js';
+import logger from '../utils/logger.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const QA_UPLOADS_DIR = path.resolve(__dirname, '../uploads/qa_tests');
+const SEED_ATT_DIR = path.join(QA_UPLOADS_DIR, '_seed_sowa');
+
+export const seedSowaIfNeeded = async () => {
+  const data = sowaSeedData;
+  if (!data || !Array.isArray(data.test_cases)) return { imported: false, reason: 'Brak danych seed.' };
+
+  const settings = Object.fromEntries((data.settings || []).map((r) => [r.key, r.value]));
+  const targetName = `${settings.project_name || 'Sowa'} – Iteracja 6`;
+
+  const existing = await QaProject.findOne({ where: { name: targetName } });
+  if (existing) return { imported: false, projectId: existing.id, reason: 'Projekt już istnieje.' };
+
+  const project = await QaProject.create({
+    name: targetName,
+    description: 'Zaimportowano automatycznie z sowa_testy.db',
+    project_name: settings.project_name || 'Sowa',
+    project_system_name: settings.project_system_name || '',
+    system_subtitle: settings.system_subtitle || '',
+    document_number: settings.document_number || '',
+    doc_version: settings.doc_version || '',
+    classification: settings.classification || 'Poufne',
+    related_report: settings.related_report || '',
+    default_spec: settings.default_spec || '',
+    default_reporter: settings.default_reporter || '',
+    doc_reviewer: settings.doc_reviewer || '',
+    doc_approver: settings.doc_approver || '',
+    distribution_list: settings.distribution_list || '',
+    team_members: settings.team_members || '',
+    components: settings.components || '',
+    created_by: 'auto_seed_sowa',
+  });
+
+  // 1. Wersje PLC
+  const verMap = new Map();
+  for (const v of data.software_versions || []) {
+    const created = await QaSoftwareVersion.create({
+      qa_project_id: project.id,
+      plc: v.plc,
+      software_name: v.software_name || '',
+      version_num: String(v.version_num || ''),
+      label: v.label || `${v.version_num}_${v.plc}`,
+      build_date: v.build_date || null,
+      size_mb: v.size_mb || null,
+      changelog: v.changelog || '',
+      is_hidden: false,
+    });
+    verMap.set(v.id, created.id);
+  }
+
+  const versA = (data.software_versions || []).filter((v) => v.plc === 'PLCA');
+  const versB = (data.software_versions || []).filter((v) => v.plc === 'PLCB');
+  project.current_version_a_id = (settings.current_version_a_id && verMap.get(Number(settings.current_version_a_id)))
+    || (versA.length ? verMap.get(versA[versA.length - 1].id) : null);
+  project.current_version_b_id = (settings.current_version_b_id && verMap.get(Number(settings.current_version_b_id)))
+    || (versB.length ? verMap.get(versB[versB.length - 1].id) : null);
+  await project.save();
+
+  // 2. Katalog przypadków
+  for (const c of data.test_cases || []) {
+    await QaTestCase.create({
+      qa_project_id: project.id,
+      code: c.code,
+      title: c.title || '',
+      requirement: c.requirement || '',
+      spec_section: c.spec_section || '',
+      notes: c.notes || '',
+      sort_order: c.sort_order || 0,
+    });
+  }
+
+  // 3. Uruchomienia testów
+  const runMap = new Map();
+  for (const r of data.test_runs || []) {
+    const created = await QaTestRun.create({
+      qa_project_id: project.id,
+      case_group_id: r.case_group_id || null,
+      test_case: r.test_case,
+      version_a_id: r.version_a_id ? (verMap.get(r.version_a_id) || null) : null,
+      version_b_id: r.version_b_id ? (verMap.get(r.version_b_id) || null) : null,
+      result: r.result || 'W trakcie',
+      execution_date: r.execution_date ? String(r.execution_date).slice(0, 16) : null,
+      notes: r.notes || '',
+      created_by: 'auto_seed_sowa',
+    });
+    runMap.set(r.id, created.id);
+  }
+
+  // 4. Defekty
+  const defMap = new Map();
+  for (const d of data.defects || []) {
+    const created = await QaDefect.create({
+      qa_project_id: project.id,
+      defect_number: d.defect_number,
+      document_ref: d.document_ref || '',
+      test_spec: d.test_spec || '',
+      test_case: d.test_case,
+      defect_type: d.defect_type || 'Usterka',
+      status: d.status || 'Nowy',
+      component: d.component || '',
+      reporter: d.reporter || '',
+      assignee: d.assignee || '',
+      reported_date: d.reported_date ? String(d.reported_date).slice(0, 10) : null,
+      closed_date: d.closed_date ? String(d.closed_date).slice(0, 10) : null,
+      description: d.description || '',
+      comment: d.comment || '',
+      detected_a_id: d.detected_a_id ? (verMap.get(d.detected_a_id) || null) : null,
+      detected_b_id: d.detected_b_id ? (verMap.get(d.detected_b_id) || null) : null,
+      fixed_a_id: d.fixed_a_id ? (verMap.get(d.fixed_a_id) || null) : null,
+      fixed_b_id: d.fixed_b_id ? (verMap.get(d.fixed_b_id) || null) : null,
+    });
+    defMap.set(d.id, created.id);
+  }
+
+  // 5. Historia Re-openów
+  for (const h of data.defect_history || []) {
+    const newDefId = defMap.get(h.defect_id);
+    if (!newDefId) continue;
+    await QaDefectHistory.create({
+      defect_id: newDefId,
+      iteration: h.iteration || 1,
+      reported_date: h.reported_date ? String(h.reported_date).slice(0, 10) : null,
+      closed_date: h.closed_date ? String(h.closed_date).slice(0, 10) : null,
+      assignee: h.assignee || '',
+      detected_a_id: h.detected_a_id ? (verMap.get(h.detected_a_id) || null) : null,
+      detected_b_id: h.detected_b_id ? (verMap.get(h.detected_b_id) || null) : null,
+      fixed_a_id: h.fixed_a_id ? (verMap.get(h.fixed_a_id) || null) : null,
+      fixed_b_id: h.fixed_b_id ? (verMap.get(h.fixed_b_id) || null) : null,
+      comment: h.comment || '',
+    });
+  }
+
+  // 6. Powiązania uruchomień z defektami
+  for (const l of data.test_run_defects || []) {
+    const newRunId = runMap.get(l.test_run_id);
+    const newDefId = defMap.get(l.defect_id);
+    if (!newRunId || !newDefId) continue;
+    await QaTestRunDefect.findOrCreate({
+      where: { test_run_id: newRunId, defect_id: newDefId },
+      defaults: { link_type: l.link_type || '' },
+    });
+  }
+
+  // 7. Sekcje logów
+  const secMap = new Map();
+  for (const s of data.log_sections || []) {
+    const newRunId = runMap.get(s.test_run_id);
+    if (!newRunId) continue;
+    const created = await QaLogSection.create({
+      test_run_id: newRunId,
+      title: s.title || '',
+      sort_order: s.sort_order || 0,
+    });
+    secMap.set(`sec_${s.id}`, `sec_${created.id}`);
+  }
+
+  // 8. Załączniki
+  const destDir = path.join(QA_UPLOADS_DIR, `project_${project.id}`);
+  fs.mkdirSync(destDir, { recursive: true });
+  for (const a of data.attachments || []) {
+    const newEntityId = a.entity_type === 'test_run' ? runMap.get(a.entity_id) : defMap.get(a.entity_id);
+    if (!newEntityId) continue;
+    const mappedGroup = a.log_group && secMap.has(a.log_group) ? secMap.get(a.log_group) : (a.log_group || '');
+    const srcFile = path.join(SEED_ATT_DIR, a.stored_name);
+    let sizeBytes = 0;
+    if (fs.existsSync(srcFile)) {
+      fs.copyFileSync(srcFile, path.join(destDir, a.stored_name));
+      sizeBytes = fs.statSync(srcFile).size;
+    }
+    await QaAttachment.create({
+      qa_project_id: project.id,
+      entity_type: a.entity_type,
+      entity_id: newEntityId,
+      filename: a.filename,
+      stored_name: a.stored_name,
+      mime_type: a.mime_type || 'application/octet-stream',
+      size_bytes: sizeBytes,
+      caption: a.caption || '',
+      log_group: mappedGroup,
+      uploaded_by: 'auto_seed_sowa',
+    });
+  }
+
+  // 9. Definicje
+  for (const d of data.definitions || []) {
+    await QaDefinition.create({
+      qa_project_id: project.id,
+      abbr: d.abbr,
+      explanation: d.explanation,
+    });
+  }
+
+  logger.success(`[QA Auto-Seed] Zaimportowano projekt "${targetName}" (ID=${project.id}): ${verMap.size} wersji, ${runMap.size} uruchomień, ${defMap.size} defektów.`);
+  return { imported: true, projectId: project.id, name: targetName };
+};

@@ -1,0 +1,2319 @@
+{
+  "settings": [
+    {
+      "key": "document_number",
+      "value": "R-2026061500v03"
+    },
+    {
+      "key": "related_report",
+      "value": "R-2024031100v07 Sowa - Raport Testów Oprogramowania PLC"
+    },
+    {
+      "key": "default_spec",
+      "value": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC"
+    },
+    {
+      "key": "default_reporter",
+      "value": "Wiktor Stala"
+    },
+    {
+      "key": "team_members",
+      "value": "Janusz Hajda, Michał Owieczko, UZK"
+    },
+    {
+      "key": "components",
+      "value": "Sowa, Wielbłąd, Delfin, Papuga, Żubr, Model, Prototyp, Produkt"
+    },
+    {
+      "key": "project_system_name",
+      "value": "Zielony Przejazd"
+    },
+    {
+      "key": "system_subtitle",
+      "value": "Samoczynna sygnalizacja przejazdowa\ntypu EZP-1"
+    },
+    {
+      "key": "doc_version",
+      "value": "v03"
+    },
+    {
+      "key": "classification",
+      "value": "Poufne"
+    },
+    {
+      "key": "doc_reviewer",
+      "value": ""
+    },
+    {
+      "key": "doc_approver",
+      "value": ""
+    },
+    {
+      "key": "distribution_list",
+      "value": "Dział Rozwoju | Wewnętrzny"
+    },
+    {
+      "key": "project_name",
+      "value": "Sowa"
+    }
+  ],
+  "software_versions": [
+    {
+      "id": 22,
+      "plc": "PLCA",
+      "version_num": "0",
+      "label": "0_PLCA (2026-06-15 10:21:43 · 82.75 MB)",
+      "build_date": "2026-06-15 12:21:43",
+      "size_mb": "82.8 MB",
+      "changelog": "",
+      "software_name": "A-20230105v23 Sowa - Oprogramowanie sterownika PLC A"
+    },
+    {
+      "id": 23,
+      "plc": "PLCB",
+      "version_num": "0",
+      "label": "0_PLCB (2026-05-15 09:49:12 · 122.81 MB)",
+      "build_date": "2026-05-15 11:49:12",
+      "size_mb": "122.8 MB",
+      "changelog": "[2026-05-15]\nDodano weryfikację wersji protokołu FSE",
+      "software_name": "A-2022042700v07_Sowa_-_Oprogramowanie_sterownika_PLC_B"
+    },
+    {
+      "id": 24,
+      "plc": "PLCA",
+      "version_num": "1",
+      "label": "1_PLCA (2026-09-01 13:42:16 · 81.33 MB)",
+      "build_date": "2026-09-01 15:42:16",
+      "size_mb": "81.3 MB",
+      "changelog": "",
+      "software_name": "A-20230105v23 Sowa - Oprogramowanie sterownika PLC A"
+    },
+    {
+      "id": 25,
+      "plc": "PLCA",
+      "version_num": "2",
+      "label": "2_PLCA (2026-09-08 09:41:09 · 82.24 MB)",
+      "build_date": "2026-09-08 10:41:09",
+      "size_mb": "82.2 MB",
+      "changelog": "",
+      "software_name": "A-20230105v23 Sowa - Oprogramowanie sterownika PLC A"
+    },
+    {
+      "id": 26,
+      "plc": "PLCB",
+      "version_num": "1",
+      "label": "1_PLCB (2026-09-08 07:43:53 · 122.84 MB)",
+      "build_date": "2026-09-08 09:43:53",
+      "size_mb": "122.8 MB",
+      "changelog": "[2026-09-08] \nPoprawiono DA_DIAG w visu",
+      "software_name": "A-2022042700v07_Sowa_-_Oprogramowanie_sterownika_PLC_B"
+    },
+    {
+      "id": 27,
+      "plc": "PLCB",
+      "version_num": "4",
+      "label": "4_PLCB (2026-10-05 11:49:22 · 122.83 MB)",
+      "build_date": "2026-10-05 13:49:22",
+      "size_mb": "122.8 MB",
+      "changelog": "[2026-10-05] \nZmiana w błędzie 215 aby usterka SA była niezależnie od trybu ręcznego, zmiana w visu z SPU na FAdC, zmiana jednostki temperatury z V na C",
+      "software_name": "A-2022042700v07_Sowa_-_Oprogramowanie_sterownika_PLC_B"
+    },
+    {
+      "id": 28,
+      "plc": "PLCA",
+      "version_num": "3",
+      "label": "3_PLCA (2026-09-16 08:44:09 · 82.37 MB)",
+      "build_date": "2026-09-16 10:44:09",
+      "size_mb": "82.4 MB",
+      "changelog": "[2026-09-14] \nW module SDCard - usunięcie linii 213 _xResult := MEM.MemMove(ADR(GVL.stRecipeConfigPar.stInput), ADR(CVL.stRefPar), SIZEOF(INPUT_PAR));\t// odczytanie napiec referencyjnych - po odczycie karty RAW pozostają parametry referencyjne ze zmiennej nieulotnej, były nadpisywane\n---\n[2026-09-15] w module InpOut - przebieg testu ciemnego - linie 130-131: \nbyło\n        _abyRepFailRSDT[2] := 0;\n\t_stInpOutToSupervisor.xErr33 := FALSE;\njest\n        _abyRepFailRSDT[3] := 0;\n\t_stInpOutToSupervisor.xErr34 := FALSE;",
+      "software_name": "A-20230105v23 Sowa - Oprogramowanie sterownika PLC A"
+    },
+    {
+      "id": 29,
+      "plc": "PLCB",
+      "version_num": "2",
+      "label": "2_PLCB (2026-09-28 08:30:16 · 122.82 MB)",
+      "build_date": "2026-09-28 10:30:16",
+      "size_mb": "122.8 MB",
+      "changelog": "[2026-09-28] \nPoprawa modułu SDCard względem wymagania SOI2 i SOI3",
+      "software_name": "A-2022042700v07_Sowa_-_Oprogramowanie_sterownika_PLC_B"
+    },
+    {
+      "id": 30,
+      "plc": "PLCA",
+      "version_num": "4",
+      "label": "4_PLCA ( 2026-10-02 10:20:51 · 83.00 MB)",
+      "build_date": "2026-10-02 12:20:51",
+      "size_mb": "83 MB",
+      "changelog": "[2026-09-30] \nW module InpOut - przebieg testu napięcia 12V - linie 627-688:\n- dodano obsługę wymagania SOUD14 do wymagania SOUD6",
+      "software_name": "A-20230105v23 Sowa - Oprogramowanie sterownika PLC A"
+    },
+    {
+      "id": 31,
+      "plc": "PLCB",
+      "version_num": "3",
+      "label": "3_PLCB (2026-10-01 08:42:19 · 122.82 MB)",
+      "build_date": "2026-10-01 10:42:19",
+      "size_mb": "122.8 MB",
+      "changelog": "[2026-10-01] \nWpisywanie wartości 16#00 w DA_INFO[5] do UZK aby nie wyświetlać statusu usterki",
+      "software_name": "A-2022042700v07_Sowa_-_Oprogramowanie_sterownika_PLC_B"
+    },
+    {
+      "id": 32,
+      "plc": "PLCA",
+      "version_num": "5",
+      "label": "5_PLCA ( 2026-10-05 15:00:05 · 83.01 MB)",
+      "build_date": "2026-10-05 17:00:00",
+      "size_mb": "83 MB",
+      "changelog": "[2026-10-05] \nW module Decisions - nowa implementacja wymagania SOAS6:\n- dodano … OR (_xSetASWarningOn XOR _xPLCBSetASWarningOn) dla usterki 215\n- dodano ...OR (_xSetASWarningOn XOR _xPLCBSetASWarningOn) dla usterki 365",
+      "software_name": "A-20230105v23 Sowa - Oprogramowanie sterownika PLC A"
+    },
+    {
+      "id": 33,
+      "plc": "PLCA",
+      "version_num": "6",
+      "label": "6_PLCA (2026-10-06 08:44:38 · 83.38 MB)",
+      "build_date": "2026-10-06 10:44:38",
+      "size_mb": "83.4 MB",
+      "changelog": "[2026-10-06] \nW module Decisions - nowa implementacja wymagania SOAS6:\n- zawsze … OR (_xSetASWarningOn XOR _xPLCBSetASWarningOn) -> usterk 215",
+      "software_name": "A-20230105v23 Sowa - Oprogramowanie sterownika PLC A"
+    },
+    {
+      "id": 34,
+      "plc": "PLCA",
+      "version_num": "7",
+      "label": "7_PLCA (2026-10-06 11:05:40 · 83.35 MB)",
+      "build_date": "2026-10-06 13:05:40",
+      "size_mb": "83.3 MB",
+      "changelog": "[2026-10-06] \nW module Decisions - nowa implementacja wymagania SOAS6:\n- tylko gdy obecne SA1 i SA2",
+      "software_name": "A-20230105v23 Sowa - Oprogramowanie sterownika PLC A"
+    },
+    {
+      "id": 35,
+      "plc": "PLCA",
+      "version_num": "8",
+      "label": "8_PLCA (2026-10-06 121306 · 83.56 MB)",
+      "build_date": "2026-10-06 14:13:06",
+      "size_mb": "83.6 MB",
+      "changelog": "",
+      "software_name": "A-20230105v23 Sowa - Oprogramowanie sterownika PLC A"
+    },
+    {
+      "id": 36,
+      "plc": "PLCA",
+      "version_num": "11",
+      "label": "11_20261118",
+      "build_date": "2026-11-18 10:22:33",
+      "size_mb": "85.7 MB",
+      "changelog": "wstawione przeze mnie zaktualizowac na janusza i date wstecz (tu jest ok)",
+      "software_name": "A-20230105v23 Sowa - Oprogramowanie sterownika PLC A"
+    },
+    {
+      "id": 37,
+      "plc": "PLCB",
+      "version_num": "7",
+      "label": "7_PLCB_20261110",
+      "build_date": "2026-11-13 12:50:22",
+      "size_mb": "122.8 MB",
+      "changelog": "",
+      "software_name": "A-2022042700v07_Sowa_-_Oprogramowanie_sterownika_PLC_B"
+    },
+    {
+      "id": 38,
+      "plc": "PLCA",
+      "version_num": "10",
+      "label": "10_PLCA (21-10-2026  13:09:38 · 82.28 MB)",
+      "build_date": "2026-10-21 15:09:38",
+      "size_mb": "82.3 MB",
+      "changelog": "[2026-10-21]\nW module Decisions do warunku na _xSetWarningOn dodano ...OR (_xPLCBManualSetWarningOn AND _xSetManualMode)\nw module InpOut dodanie ograniczeń od góry dla dejść DI mierzących 10Hz +-10%\nusunięcie alarmów nadmiarowych: 991,992,993..999",
+      "software_name": "A-20230105v23 Sowa - Oprogramowanie sterownika PLC A"
+    },
+    {
+      "id": 40,
+      "plc": "PLCA",
+      "version_num": "9",
+      "label": "9_PLCA (2026-10-13 15:12:24 · 82.33 MB)",
+      "build_date": "2026-10-13 17:12:24",
+      "size_mb": "82.3 MB",
+      "changelog": "[2026-10-13]\nW module SPU - dodanie zgłaszania błędu przy braku odpowiedzi z FAdC",
+      "software_name": "A-20230105v23 Sowa - Oprogramowanie sterownika PLC A"
+    },
+    {
+      "id": 41,
+      "plc": "PLCB",
+      "version_num": "6",
+      "label": "6_PLCB_20261109_2",
+      "build_date": "2026-11-09 13:06:50",
+      "size_mb": "122.8 MB",
+      "changelog": "",
+      "software_name": "A-2022042700v07_Sowa_-_Oprogramowanie_sterownika_PLC_B"
+    },
+    {
+      "id": 42,
+      "plc": "PLCB",
+      "version_num": "5",
+      "label": "5_PLCB_20261109_02",
+      "build_date": "2026-11-09 12:02:17",
+      "size_mb": "122.8 MB",
+      "changelog": "",
+      "software_name": "A-2022042700v07_Sowa_-_Oprogramowanie_sterownika_PLC_B"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": 1,
+      "code": "SW002",
+      "title": "",
+      "requirement": "SOSV1, SOSV2",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 2
+    },
+    {
+      "id": 2,
+      "code": "SW003",
+      "title": "",
+      "requirement": "SOTR1, SOTR2, SOTR3, SOTR4, SOTR5",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 3
+    },
+    {
+      "id": 3,
+      "code": "SW030",
+      "title": "",
+      "requirement": "SOUD1, SOO1, SOO2, SOO3, SOO4",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 35
+    },
+    {
+      "id": 4,
+      "code": "SW029",
+      "title": "",
+      "requirement": "SOWBS1, SOWBS2, SOWBS4",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 34
+    },
+    {
+      "id": 5,
+      "code": "SW028a",
+      "title": "",
+      "requirement": "SOUD4, SOUD13",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 32
+    },
+    {
+      "id": 6,
+      "code": "SW028b",
+      "title": "",
+      "requirement": "SOUD15, SOUD16",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 33
+    },
+    {
+      "id": 7,
+      "code": "SW011a",
+      "title": "",
+      "requirement": "SOI12, SOI13, SORS4, SORS5, SORS7",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 11
+    },
+    {
+      "id": 8,
+      "code": "SW011b",
+      "title": "",
+      "requirement": "SORS8, SORS12",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 12
+    },
+    {
+      "id": 9,
+      "code": "SW004",
+      "title": "",
+      "requirement": "SOP1, SOP2, SOP3, SOP4, SOP5, SOI2, SOI3, SOUD17",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 4
+    },
+    {
+      "id": 10,
+      "code": "SW011d",
+      "title": "",
+      "requirement": "SORS10, SORS12",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 14
+    },
+    {
+      "id": 11,
+      "code": "SW005",
+      "title": "",
+      "requirement": "SOIO3, SOI1, SOI4, SOI5, SOUD2",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 5
+    },
+    {
+      "id": 12,
+      "code": "SW006",
+      "title": "",
+      "requirement": "SOI6, SOI17, SOUD7",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 6
+    },
+    {
+      "id": 13,
+      "code": "SW008",
+      "title": "",
+      "requirement": "SOI8, SOUD6",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 8
+    },
+    {
+      "id": 14,
+      "code": "SW009",
+      "title": "",
+      "requirement": "SOI10, SOAX11",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 9
+    },
+    {
+      "id": 15,
+      "code": "SW010",
+      "title": "",
+      "requirement": "SOI11, SOWS10",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 10
+    },
+    {
+      "id": 16,
+      "code": "SW012",
+      "title": "",
+      "requirement": "SOI15, SOI16, SOI18, SOI20, SOI21, SOUD5",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 16
+    },
+    {
+      "id": 17,
+      "code": "SW017",
+      "title": "",
+      "requirement": "SOI14, SOAS1, SOAS2, SOAS3, SOAS4, SOAS5, SOAS6",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 21
+    },
+    {
+      "id": 18,
+      "code": "SW019",
+      "title": "",
+      "requirement": "SOI19, SOWS6, SOULK1, SOULK2, SOULK3, SOULK4, SOULK5, SOULK6, SOULK7, SOULK8, SOULK10, SOULK12, SOULK13, SOULK14, SOUD11, SOUD12",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 23
+    },
+    {
+      "id": 19,
+      "code": "SW016",
+      "title": "",
+      "requirement": "SORS1, SORS2, SORS3, SORS6, SORS13, SORS14, SORS15, SORS16, SOUD8",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 20
+    },
+    {
+      "id": 20,
+      "code": "SW018",
+      "title": "",
+      "requirement": "SOAX1, SOAX2, SOAX3, SOAX4, SOAX5, SOAX6, SOAX8, SOAX10, SOAX12, SOAX13, SOULK9",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 22
+    },
+    {
+      "id": 21,
+      "code": "SW015",
+      "title": "",
+      "requirement": "SOS4, SOWS6, SOWS9, SOWS14, SOWS15",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 19
+    },
+    {
+      "id": 22,
+      "code": "SW013",
+      "title": "",
+      "requirement": "SOS1, SOS2, SOULK11",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 17
+    },
+    {
+      "id": 23,
+      "code": "SW007",
+      "title": "",
+      "requirement": "SOI7",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 7
+    },
+    {
+      "id": 24,
+      "code": "SW020",
+      "title": "",
+      "requirement": "SOINT5, SOUZK1, SOUZK2, SOUZK3, SOUZK4, SOUZK5, SOUZK6",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 24
+    },
+    {
+      "id": 25,
+      "code": "SW021",
+      "title": "",
+      "requirement": "SOW1, SOW2, SOW3, SOW4, SOW5, SOW6",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 25
+    },
+    {
+      "id": 26,
+      "code": "SW001",
+      "title": "",
+      "requirement": "SOB9, SOB10, SOUD3",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 1
+    },
+    {
+      "id": 27,
+      "code": "SW011c",
+      "title": "",
+      "requirement": "SORS9, SORS12",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 13
+    },
+    {
+      "id": 28,
+      "code": "SW011e",
+      "title": "",
+      "requirement": "SORS11, SORS12",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 15
+    },
+    {
+      "id": 29,
+      "code": "SW014",
+      "title": "",
+      "requirement": "SOS3, SOWS1, SOWS2, SOWS3, SOWS4, SOWS5, SOWS7, SOWS8, SOWS11, SOWS13",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 18
+    },
+    {
+      "id": 30,
+      "code": "SW022",
+      "title": "",
+      "requirement": "SOI22, SOW7, SOW8, SOW9, SOW10, SOW21",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 26
+    },
+    {
+      "id": 31,
+      "code": "SW023",
+      "title": "",
+      "requirement": "SOW11, SOW12, SOW13",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 27
+    },
+    {
+      "id": 32,
+      "code": "SW024",
+      "title": "",
+      "requirement": "SOW14, SOW15, SOW19, SOW20",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 28
+    },
+    {
+      "id": 33,
+      "code": "SW025",
+      "title": "",
+      "requirement": "SOW16, SOW17, SOW18",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 29
+    },
+    {
+      "id": 34,
+      "code": "SW026",
+      "title": "",
+      "requirement": "SOUD9, SOUD14",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 30
+    },
+    {
+      "id": 35,
+      "code": "SW027",
+      "title": "",
+      "requirement": "SOUD10, SOUD14",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 31
+    },
+    {
+      "id": 36,
+      "code": "SW031",
+      "title": "",
+      "requirement": "SOWBS3",
+      "spec_section": "",
+      "notes": "",
+      "sort_order": 36
+    }
+  ],
+  "test_runs": [
+    {
+      "id": 40,
+      "case_group_id": 1,
+      "test_case": "SW002",
+      "version_a_id": 22,
+      "version_b_id": 23,
+      "result": "Pozytywny",
+      "execution_date": "2026-06-16",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 41,
+      "case_group_id": 2,
+      "test_case": "SW003",
+      "version_a_id": 22,
+      "version_b_id": 23,
+      "result": "Negatywny",
+      "execution_date": "2026-08-31",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 42,
+      "case_group_id": 2,
+      "test_case": "SW003",
+      "version_a_id": 38,
+      "version_b_id": 27,
+      "result": "Pozytywny",
+      "execution_date": "2026-10-27",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 43,
+      "case_group_id": 3,
+      "test_case": "SW030",
+      "version_a_id": 24,
+      "version_b_id": 23,
+      "result": "Pozytywny",
+      "execution_date": "2026-09-03",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 44,
+      "case_group_id": 4,
+      "test_case": "SW029",
+      "version_a_id": 24,
+      "version_b_id": 23,
+      "result": "Pozytywny",
+      "execution_date": "2026-09-04",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 45,
+      "case_group_id": 5,
+      "test_case": "SW028a",
+      "version_a_id": 25,
+      "version_b_id": 26,
+      "result": "Pozytywny",
+      "execution_date": "2026-09-08",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 46,
+      "case_group_id": 6,
+      "test_case": "SW028b",
+      "version_a_id": 25,
+      "version_b_id": 26,
+      "result": "Pozytywny",
+      "execution_date": "2026-09-09",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 47,
+      "case_group_id": 7,
+      "test_case": "SW011a",
+      "version_a_id": 25,
+      "version_b_id": 26,
+      "result": "Negatywny",
+      "execution_date": "2026-09-15",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 48,
+      "case_group_id": 7,
+      "test_case": "SW011a",
+      "version_a_id": 28,
+      "version_b_id": 26,
+      "result": "Pozytywny",
+      "execution_date": "2026-09-16",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 49,
+      "case_group_id": 8,
+      "test_case": "SW011b",
+      "version_a_id": 28,
+      "version_b_id": 26,
+      "result": "Negatywny",
+      "execution_date": "2026-09-17",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 50,
+      "case_group_id": 8,
+      "test_case": "SW011b",
+      "version_a_id": 38,
+      "version_b_id": 27,
+      "result": "Negatywny",
+      "execution_date": "2026-11-02",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 51,
+      "case_group_id": 9,
+      "test_case": "SW004",
+      "version_a_id": 28,
+      "version_b_id": 26,
+      "result": "Negatywny",
+      "execution_date": "2026-09-25",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 52,
+      "case_group_id": 9,
+      "test_case": "SW004",
+      "version_a_id": 28,
+      "version_b_id": 29,
+      "result": "Pozytywny",
+      "execution_date": "2026-09-28",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 53,
+      "case_group_id": 10,
+      "test_case": "SW011d",
+      "version_a_id": 28,
+      "version_b_id": 26,
+      "result": "Ponowić",
+      "execution_date": "2026-09-25",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 54,
+      "case_group_id": 11,
+      "test_case": "SW005",
+      "version_a_id": 28,
+      "version_b_id": 29,
+      "result": "Pozytywny",
+      "execution_date": "2026-09-29",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 55,
+      "case_group_id": 12,
+      "test_case": "SW006",
+      "version_a_id": 28,
+      "version_b_id": 29,
+      "result": "Pozytywny",
+      "execution_date": "2026-09-29",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 56,
+      "case_group_id": 13,
+      "test_case": "SW008",
+      "version_a_id": 28,
+      "version_b_id": 29,
+      "result": "Negatywny",
+      "execution_date": "2026-09-29",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 57,
+      "case_group_id": 13,
+      "test_case": "SW008",
+      "version_a_id": 38,
+      "version_b_id": 27,
+      "result": "Pozytywny",
+      "execution_date": "2026-10-28",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 58,
+      "case_group_id": 14,
+      "test_case": "SW009",
+      "version_a_id": 28,
+      "version_b_id": 29,
+      "result": "Pozytywny",
+      "execution_date": "2026-09-30",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 59,
+      "case_group_id": 15,
+      "test_case": "SW010",
+      "version_a_id": 28,
+      "version_b_id": 29,
+      "result": "Negatywny",
+      "execution_date": "2026-09-30",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 60,
+      "case_group_id": 15,
+      "test_case": "SW010",
+      "version_a_id": 28,
+      "version_b_id": 31,
+      "result": "Pozytywny",
+      "execution_date": "2026-10-01",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 61,
+      "case_group_id": 16,
+      "test_case": "SW012",
+      "version_a_id": 28,
+      "version_b_id": 31,
+      "result": "Pozytywny",
+      "execution_date": "2026-10-01",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 62,
+      "case_group_id": 17,
+      "test_case": "SW017",
+      "version_a_id": 28,
+      "version_b_id": 31,
+      "result": "Negatywny",
+      "execution_date": "2026-10-02",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 63,
+      "case_group_id": 17,
+      "test_case": "SW017",
+      "version_a_id": 32,
+      "version_b_id": 27,
+      "result": "Negatywny",
+      "execution_date": "2026-10-06",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 64,
+      "case_group_id": 17,
+      "test_case": "SW017",
+      "version_a_id": 33,
+      "version_b_id": 27,
+      "result": "Negatywny",
+      "execution_date": "2026-10-06",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 65,
+      "case_group_id": 17,
+      "test_case": "SW017",
+      "version_a_id": 34,
+      "version_b_id": 27,
+      "result": "Negatywny",
+      "execution_date": "2026-10-06",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 66,
+      "case_group_id": 17,
+      "test_case": "SW017",
+      "version_a_id": 35,
+      "version_b_id": 27,
+      "result": "Pozytywny",
+      "execution_date": "2026-10-07",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 67,
+      "case_group_id": 18,
+      "test_case": "SW019",
+      "version_a_id": 30,
+      "version_b_id": 31,
+      "result": "Negatywny",
+      "execution_date": "2026-10-02",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 68,
+      "case_group_id": 18,
+      "test_case": "SW019",
+      "version_a_id": 35,
+      "version_b_id": 27,
+      "result": "Negatywny",
+      "execution_date": "2026-10-08",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 69,
+      "case_group_id": 18,
+      "test_case": "SW019",
+      "version_a_id": 38,
+      "version_b_id": 27,
+      "result": "Negatywny",
+      "execution_date": "2026-10-28",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 70,
+      "case_group_id": 18,
+      "test_case": "SW019",
+      "version_a_id": 38,
+      "version_b_id": null,
+      "result": "Negatywny",
+      "execution_date": "2026-11-09",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 71,
+      "case_group_id": 18,
+      "test_case": "SW019",
+      "version_a_id": 38,
+      "version_b_id": 41,
+      "result": "Negatywny",
+      "execution_date": "2026-11-09",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 72,
+      "case_group_id": 18,
+      "test_case": "SW019",
+      "version_a_id": 36,
+      "version_b_id": 37,
+      "result": "Negatywny",
+      "execution_date": "2026-11-20",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 73,
+      "case_group_id": 19,
+      "test_case": "SW016",
+      "version_a_id": 35,
+      "version_b_id": 27,
+      "result": "Pozytywny",
+      "execution_date": "2026-10-09",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 74,
+      "case_group_id": 20,
+      "test_case": "SW018",
+      "version_a_id": 35,
+      "version_b_id": 27,
+      "result": "Negatywny",
+      "execution_date": "2026-10-13",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 75,
+      "case_group_id": 21,
+      "test_case": "SW015",
+      "version_a_id": 40,
+      "version_b_id": 27,
+      "result": "Negatywny",
+      "execution_date": "2026-10-16",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 76,
+      "case_group_id": 22,
+      "test_case": "SW013",
+      "version_a_id": 40,
+      "version_b_id": 27,
+      "result": "Pozytywny",
+      "execution_date": "2026-10-20",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 77,
+      "case_group_id": 23,
+      "test_case": "SW007",
+      "version_a_id": 40,
+      "version_b_id": 27,
+      "result": "Pozytywny",
+      "execution_date": "2026-10-20",
+      "notes": "",
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 79,
+      "case_group_id": 1,
+      "test_case": "SW002",
+      "version_a_id": 36,
+      "version_b_id": 37,
+      "result": "W trakcie",
+      "execution_date": "2026-12-22",
+      "notes": "",
+      "created_at": "2026-12-22 13:27:35"
+    }
+  ],
+  "defects": [
+    {
+      "id": 39,
+      "defect_number": 1,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW002",
+      "defect_type": "Spostrzeżenie",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda / Michał Owieczko",
+      "reported_date": "2026-06-16",
+      "closed_date": null,
+      "description": "Nieprawidłowy kod usterki jest wyświetlany przy wymuszaniu zmiennych dla watchdoga programowego. Usterki te jednak są równoważne więc wynik testu pozostaje pozytywny.",
+      "comment": "",
+      "detected_a_id": 22,
+      "detected_b_id": 23,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 40,
+      "defect_number": 2,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW003",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-08-31",
+      "closed_date": "2026-09-08",
+      "description": "Podczas manipulacji wartościami za pomocą FSE, system nie powinien przechodzić do stanu fail-safe. Zmieniona wartość minimalna na 850 wtedy działa",
+      "comment": "",
+      "detected_a_id": 22,
+      "detected_b_id": 23,
+      "fixed_a_id": 25,
+      "fixed_b_id": 26,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 41,
+      "defect_number": 3,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW003",
+      "defect_type": "Spostrzeżenie",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda / Michał Owieczko",
+      "reported_date": "2026-09-01",
+      "closed_date": null,
+      "description": "w przypadku gdy PMU nie odpowiada na tylko jeden typ telegramu (np. nie odpowiada tylko na zapytania o bank A) usterka 310 pojawi się tylko na chwilę, zostanie skasowana w przypadku kolejnego zapytania o inny element podsystemu Wielbłąd;",
+      "comment": "",
+      "detected_a_id": 22,
+      "detected_b_id": 23,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 42,
+      "defect_number": 4,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW030",
+      "defect_type": "Spostrzeżenie",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Michał Owieczko / Janusz Hajda",
+      "reported_date": "2026-09-03",
+      "closed_date": null,
+      "description": "Z logów wynika, że do podczas zapełniania się kart sd obciążenie CPU oraz maszyny wirtualnej nie przekraczało 80%, natomiast po zapełnieniu obu kart nie było już dostępu do zapisu logów, gdyż nie były one tworzone ani nadpisywane, na PLCB pojawiła się usterka 404 – błąd karty sd (w uzk jest on jako „błąd rejestracji danych w PLC”). Po podłączeniu się do webserwera można było zobaczyć, że obciążenie CPU oscyluje wokół 80% chwilowo narastając do 100% w zależności od częstotliwości zdarzeń. Po restarcie zasilania podczas inicjalizacji na PLCA pojawiła się usterka 218 – nieprawidłowy status karty sd. Dopiero wygenerowanie kart sd z wartością RAW na TRUE pozwoliło sterownikom na wyjście z trybu inicjalizacji bez usterek. Natomiast sytuacja z przepełnieniem plików na karcie sd nie będzie miała miejsca, gdyż planowany jest okresowy serwis uwzględniający czyszczenie zawartości logów.",
+      "comment": "DTR",
+      "detected_a_id": 24,
+      "detected_b_id": 23,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 43,
+      "defect_number": 5,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW029",
+      "defect_type": "Spostrzeżenie",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Michał Owieczko",
+      "reported_date": "2026-09-04",
+      "closed_date": "2026-10-05",
+      "description": "W panelu zasilania, występuje błędna jednostka temperatury [V] -> [C]",
+      "comment": "Poprawione",
+      "detected_a_id": 24,
+      "detected_b_id": 23,
+      "fixed_a_id": 32,
+      "fixed_b_id": 27,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 44,
+      "defect_number": 6,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW029",
+      "defect_type": "Spostrzeżenie",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Michał Owieczko",
+      "reported_date": "2026-09-04",
+      "closed_date": "2026-10-05",
+      "description": "W zakładce „Przegląd techniczny” zamiast nazwy SPU powinna być nazwa FAdC",
+      "comment": "Poprawione",
+      "detected_a_id": 24,
+      "detected_b_id": 23,
+      "fixed_a_id": 32,
+      "fixed_b_id": 27,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 45,
+      "defect_number": 7,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW029",
+      "defect_type": "Spostrzeżenie",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Michał Owieczko",
+      "reported_date": "2026-09-04",
+      "closed_date": "2026-09-08",
+      "description": "DA_DIAG nie jest wyświetlany",
+      "comment": "Poprawione",
+      "detected_a_id": 24,
+      "detected_b_id": 23,
+      "fixed_a_id": 25,
+      "fixed_b_id": 26,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 46,
+      "defect_number": 8,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW011a",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-09-15",
+      "closed_date": "2026-09-16",
+      "description": "Przy testowaniu usterek sygnalizatorów wykryto, że kod 264, 262 raz ustawiony nie zniknie do czasu kolejnego ustawienia napięć w trybie serwisowym",
+      "comment": "Poprawione",
+      "detected_a_id": 25,
+      "detected_b_id": 26,
+      "fixed_a_id": 28,
+      "fixed_b_id": 26,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 47,
+      "defect_number": 9,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW011b",
+      "defect_type": "Usterka",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda / Michał Owieczko",
+      "reported_date": "2026-09-17",
+      "closed_date": null,
+      "description": "Wartości wychodzą poza dopuszczalne w PLCA. SD3A oraz SD4A. Nie spełniają ustawionych w configu odchyłek napięć przy którym występuje usterka sygnalizatora",
+      "comment": "",
+      "detected_a_id": 28,
+      "detected_b_id": 26,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 48,
+      "defect_number": 10,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW004",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Michał Owieczko",
+      "reported_date": "2026-09-25",
+      "closed_date": "2026-09-28",
+      "description": "Po wyjęciu użytej karty SD na PLCB, a następnie ręcznie zinkkrementowanego CRC32 oraz włożeniu jej z powrotem sterownik PLCB nie wykrywa zmiany",
+      "comment": "",
+      "detected_a_id": 28,
+      "detected_b_id": 26,
+      "fixed_a_id": 28,
+      "fixed_b_id": 29,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 49,
+      "defect_number": 11,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW005",
+      "defect_type": "Spostrzeżenie",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-09-28",
+      "closed_date": null,
+      "description": "PLCA słusznie wykrył usterkę krytyczną przy inkrementacji CRC ale został pokazany kod usterki o innym podobnym znaczeniu (powinno być 218)",
+      "comment": "",
+      "detected_a_id": 28,
+      "detected_b_id": 29,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 50,
+      "defect_number": 12,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW004",
+      "defect_type": "Spostrzeżenie",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Michał Owieczko",
+      "reported_date": "2026-09-28",
+      "closed_date": null,
+      "description": "PLCB nie wykrywa usterki 201 w trybie inicjalizacji, może to być dopuszczalne gdyż kontrola tablic jest częścią trybu inicjalizacji (doprecyzować wymaganie)",
+      "comment": "W inichjalizacji mamy inne mechanizmy kontroli tablic",
+      "detected_a_id": 28,
+      "detected_b_id": 29,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 51,
+      "defect_number": 13,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW008",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-09-29",
+      "closed_date": "2026-10-02",
+      "description": "Po odłączeniu przewodów 12BAOK oraz 12BBOK, PLCB wystawia usterkę 308 dłużej niż czas AT12I=5s (10s). Może to być spowodowane zmienną REP_FAIL_IO=1 ale w takim razie PLCA jest błędne.",
+      "comment": "",
+      "detected_a_id": 28,
+      "detected_b_id": 29,
+      "fixed_a_id": 30,
+      "fixed_b_id": 31,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 52,
+      "defect_number": 14,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW009",
+      "defect_type": "Spostrzeżenie",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-09-30",
+      "closed_date": "2026-09-30",
+      "description": "Sekwencja zarejestrowana w Wireshark (Tabela 41) nie jest zgodna z tą opisaną w Specyfikacji Protokołu FSE (2.2). PLCA za wcześnie wystawia swój timestamp.",
+      "comment": "PLCA współpracuje bez usterek z FAdC i symulatorem",
+      "detected_a_id": 28,
+      "detected_b_id": 29,
+      "fixed_a_id": 28,
+      "fixed_b_id": 29,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 53,
+      "defect_number": 15,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW010",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Michał Owieczko",
+      "reported_date": "2026-09-30",
+      "closed_date": "2026-10-01",
+      "description": "W ramce GET_PLC_DATA_CONFIRM pojawiają się bity które nie powinny się znajdować w danym momencie (stan inicjalizacji). Jest wystawiany bit usterki kat.2",
+      "comment": "",
+      "detected_a_id": 28,
+      "detected_b_id": 29,
+      "fixed_a_id": 28,
+      "fixed_b_id": 31,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 54,
+      "defect_number": 16,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW012",
+      "defect_type": "Spostrzeżenie",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "UZK",
+      "reported_date": "2026-10-01",
+      "closed_date": null,
+      "description": "UZK nieprawidłowo wyświetla usterkę 357, UZK nie wyświetla usterki 309, napis oczekiwanie na przejazd dotyczy się tylko toru T1.",
+      "comment": "",
+      "detected_a_id": 28,
+      "detected_b_id": 31,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 55,
+      "defect_number": 17,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW017",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda / Michał Owieczko",
+      "reported_date": "2026-10-02",
+      "closed_date": "2026-10-06",
+      "description": "Niezgodność z wymaganiem SOAS6.",
+      "comment": "",
+      "detected_a_id": 28,
+      "detected_b_id": 31,
+      "fixed_a_id": 35,
+      "fixed_b_id": 27,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 56,
+      "defect_number": 18,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW019",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-10-02",
+      "closed_date": "2026-10-08",
+      "description": "Odłączając przewód doprowadzony do wejścia ULKONB i ULKAB. Przełączyć przełącznik A/R i W/Z. W danej sytuacji w samym trybie ręcznym nie ma usterki 365, natomiast przy przejściu do ostrzegania już jest.",
+      "comment": "Nie udało się powtórzyć. Zwracać na to uwage",
+      "detected_a_id": 30,
+      "detected_b_id": 31,
+      "fixed_a_id": 35,
+      "fixed_b_id": 27,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 57,
+      "defect_number": 19,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW019",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "",
+      "reported_date": "2026-10-02",
+      "closed_date": "2026-10-08",
+      "description": "W inicjalizacji przy starcie W/Z w położeniu „stan ostrzegania\" a następnie przejściu do \"stanu czuwania\". System przechodzi do końca inicjalizacji",
+      "comment": "Normalne zachowanie",
+      "detected_a_id": 30,
+      "detected_b_id": 31,
+      "fixed_a_id": 35,
+      "fixed_b_id": 27,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 58,
+      "defect_number": 20,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW017",
+      "defect_type": "Spostrzeżenie",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-10-07",
+      "closed_date": null,
+      "description": "podczas analizy logów zauważono brak rejestracji usterki krytycznej 215.",
+      "comment": "",
+      "detected_a_id": 35,
+      "detected_b_id": 27,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 59,
+      "defect_number": 21,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW017",
+      "defect_type": "Spostrzeżenie",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-10-07",
+      "closed_date": null,
+      "description": "podczas analizy logów zauważono brak zmiany bitu 84 który powoduje ustawienie alternatywnej tablicy DA_DIAG dla usterki krytycznej.",
+      "comment": "",
+      "detected_a_id": 35,
+      "detected_b_id": 27,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 60,
+      "defect_number": 22,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW019",
+      "defect_type": "Spostrzeżenie",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-10-08",
+      "closed_date": "2026-11-18",
+      "description": "365 w logach PLCA przy odłączaniu ULKAA (ULKAB), ULKONA (ULKONB) powinno pojawić się 4 razy a pojawiło się raz",
+      "comment": "Zaczelo dzialac",
+      "detected_a_id": 35,
+      "detected_b_id": 27,
+      "fixed_a_id": 36,
+      "fixed_b_id": 37,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 61,
+      "defect_number": 23,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW019",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-10-08",
+      "closed_date": "2026-10-21",
+      "description": "przy ULKDIFT=5000 i odłączeniu ULKONA sterownik PLCB wystawia 215 a PLCA 211. - po sprawdzeniu logów brakuje 211 w PLCA.",
+      "comment": "po podłączeniu do PLC B 215 spowodwane jest brakiem bitów o ostrzeganiu od PLC A",
+      "detected_a_id": 35,
+      "detected_b_id": 27,
+      "fixed_a_id": 38,
+      "fixed_b_id": 27,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 62,
+      "defect_number": 24,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW019",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Michał Owieczko",
+      "reported_date": "2026-10-08",
+      "closed_date": "2026-11-09",
+      "description": "przy dołączeniu ULKONA oraz ULKONB do generatora sygnału prostokątnego stan ostrzegania zgodnie z oczekiwaniami pojawia się przy 10Hz +-1Hz, ale po przekroczeniu 11Hz dalej znajduje się w ostrzeganiu i sterowniki wyświetlają 365, a PLCB dodatkowo 358.",
+      "comment": "Przy 11Hz PLC B jest na skraju i miga stan ULK",
+      "detected_a_id": 35,
+      "detected_b_id": 27,
+      "fixed_a_id": 38,
+      "fixed_b_id": 41,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 63,
+      "defect_number": 25,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW019",
+      "defect_type": "Spostrzeżenie",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-10-08",
+      "closed_date": "2026-11-18",
+      "description": "po sprawdzeniu logów brakuje 403 w PLCA.",
+      "comment": "Zaczelo dzialac",
+      "detected_a_id": 35,
+      "detected_b_id": 27,
+      "fixed_a_id": 36,
+      "fixed_b_id": 37,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 64,
+      "defect_number": 26,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW018",
+      "defect_type": "Spostrzeżenie",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-10-13",
+      "closed_date": null,
+      "description": "Błąd w architekturze. Niepoprawne wartości długości ramki CDSM",
+      "comment": "",
+      "detected_a_id": 35,
+      "detected_b_id": 27,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 65,
+      "defect_number": 27,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW018",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-10-13",
+      "closed_date": "2026-10-16",
+      "description": "Odłączono przewód łączący licznik osi i PLCA na 30s. Niezgodnie z oczekiwanym rezultatem wykryta została usterka 211/215 zamiast 251.",
+      "comment": "",
+      "detected_a_id": 35,
+      "detected_b_id": 27,
+      "fixed_a_id": 40,
+      "fixed_b_id": 27,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 66,
+      "defect_number": 28,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW018",
+      "defect_type": "Spostrzeżenie",
+      "status": "Zamknięty (z uwagą)",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda / Michał Owieczko",
+      "reported_date": "2026-10-13",
+      "closed_date": "2026-10-13",
+      "description": "Przy odłączaniu czujników nie włączających pojawia się również usterka o nieprawidłowym przejeździe",
+      "comment": "Prawidłowe zachowanie, można dodać do specyfikacji",
+      "detected_a_id": 35,
+      "detected_b_id": 27,
+      "fixed_a_id": 40,
+      "fixed_b_id": 27,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 67,
+      "defect_number": 29,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW015",
+      "defect_type": "Spostrzeżenie",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "",
+      "reported_date": "2026-10-16",
+      "closed_date": null,
+      "description": "w przypadku przerwania komunikacji pomiędzy PLCA a licznikiem osi i ponownego jej przywrócenia, sterownik PLCA kasuje usterkę 251 o 30s wcześniej niż sterownik PLCB;",
+      "comment": "",
+      "detected_a_id": 40,
+      "detected_b_id": 27,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 68,
+      "defect_number": 30,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW015",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-10-16",
+      "closed_date": "2026-10-21",
+      "description": "215 na obu sterownikach przy odłączeniu DI15 sterownika PLCB. (to samo co w SW019)",
+      "comment": "",
+      "detected_a_id": 40,
+      "detected_b_id": 27,
+      "fixed_a_id": 38,
+      "fixed_b_id": 27,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 69,
+      "defect_number": 31,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW013",
+      "defect_type": "Spostrzeżenie",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-10-20",
+      "closed_date": "2026-10-21",
+      "description": "SERWA przy 11Hz+ dalej przechodzi do trybu serwisowego",
+      "comment": "",
+      "detected_a_id": 40,
+      "detected_b_id": 27,
+      "fixed_a_id": 38,
+      "fixed_b_id": 27,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 70,
+      "defect_number": 32,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW019",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-10-28",
+      "closed_date": "2026-11-18",
+      "description": "Przy kombinacji W/Z = ostrzeganie -> czuwanie, A/R = ręczny -> czuwanie pojawia się usterka krytyczna 215 na PLCA jeśli jest ona wykonana w czasie poniżej 2 sekund",
+      "comment": "",
+      "detected_a_id": 38,
+      "detected_b_id": 27,
+      "fixed_a_id": 36,
+      "fixed_b_id": 37,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 71,
+      "defect_number": 33,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW019",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Michał Owieczko",
+      "reported_date": "2026-11-09",
+      "closed_date": "2026-11-09",
+      "description": "Przy systemie w stanie ostrzegania, przechodząc do trybu automatycznego występuje usterka 215 na PLCB",
+      "comment": "",
+      "detected_a_id": 38,
+      "detected_b_id": null,
+      "fixed_a_id": 38,
+      "fixed_b_id": 41,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 72,
+      "defect_number": 34,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW019",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-11-09",
+      "closed_date": "2026-11-18",
+      "description": "Przy odłączeniu przewodu doprowadzonego do wejścia ULKONA i ULKAA system przechodzi do trybu ręcznego, a przy odłączeniu ULKONB i ULKAB sterownik PLCA przechodzi do trybu ręcznego oraz jest możliwość załączeniu ostrzegania. Pojawiają się zgodnie usterki 365 podczas tych czynności.",
+      "comment": "",
+      "detected_a_id": 38,
+      "detected_b_id": 42,
+      "fixed_a_id": 36,
+      "fixed_b_id": 37,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 73,
+      "defect_number": 35,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW019",
+      "defect_type": "Usterka",
+      "status": "Zamknięty",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Michał Owieczko",
+      "reported_date": "2026-11-09",
+      "closed_date": "2026-11-10",
+      "description": "Od 1Hz+ wszystkie sygnały są już wystawiane",
+      "comment": "",
+      "detected_a_id": 38,
+      "detected_b_id": 41,
+      "fixed_a_id": 38,
+      "fixed_b_id": 37,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 74,
+      "defect_number": 36,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW019",
+      "defect_type": "Usterka",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Janusz Hajda",
+      "reported_date": "2026-11-19",
+      "closed_date": null,
+      "description": "Sekwencja  przełączeń na ULK: A/R, W/Z, A/R prowadzi do wystawienia na sterowniu PLCB usterki 365 z powodu braku informacji o ostrzeganiu z PLCA",
+      "comment": "",
+      "detected_a_id": 36,
+      "detected_b_id": 37,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 75,
+      "defect_number": 37,
+      "document_ref": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v13 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW019",
+      "defect_type": "Spostrzeżenie",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "",
+      "reported_date": "2026-11-23",
+      "closed_date": null,
+      "description": "Przy wysłaniu niepoprawnej daty z UZK, PLCA nie wysyła do PMU SET_TIME_DATA_REQUEST, a mimo to na PLCB jest ustawiona usterka 507.",
+      "comment": "",
+      "detected_a_id": 36,
+      "detected_b_id": 37,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    },
+    {
+      "id": 76,
+      "defect_number": 38,
+      "document_ref": "T-2020091007v12 Sowa - Specyfikacja Testów Oprogramowania PLC\nR-2024031100v07 Sowa - Raport Testów Oprogramowania PLC",
+      "test_spec": "T-2020091007v12 Sowa - Specyfikacja Testów Oprogramowania PLC",
+      "test_case": "SW020",
+      "defect_type": "Spostrzeżenie",
+      "status": "Przydzielony",
+      "component": "Sowa",
+      "reporter": "Wiktor Stala",
+      "assignee": "Michał Owieczko",
+      "reported_date": "2026-12-21",
+      "closed_date": null,
+      "description": "Przełączono system w tryb czuwania, a następnie wysłano polecenie SET_TIME DATE_REQUEST z ustawioną datą 35.00.2021 35:90:00. Zgodnie z oczekiwanym rezultatem sterownik PLCB odpowiedział pakietem GET_PLC_DATA_CONFIRM, oba sterowniki ustawiły odpowiedni czas systemowy. Z różnicą, że sterownik PLC A nie wysłał polecenia zmiany czasu do PMU (SET_TIME_DATE_REQUEST) z powodu nieprawidłowego polecenia zmiany czasu co jest prawidłową reakcją sterownika, ale sterownik PLC B czeka na odpowiedź z PMU potwierdzający nieprawidłową zmianę czasu przez co jest na sterowniku ustawiana usterka 507.",
+      "comment": "",
+      "detected_a_id": 36,
+      "detected_b_id": 37,
+      "fixed_a_id": null,
+      "fixed_b_id": null,
+      "created_at": "2026-12-22 13:26:45"
+    }
+  ],
+  "defect_history": [
+    {
+      "id": 9,
+      "defect_id": 40,
+      "iteration": 1,
+      "reported_date": "2026-08-31",
+      "closed_date": "2026-09-01",
+      "assignee": "Janusz Hajda",
+      "detected_a_id": 22,
+      "detected_b_id": 23,
+      "fixed_a_id": 24,
+      "fixed_b_id": 23,
+      "comment": ""
+    },
+    {
+      "id": 10,
+      "defect_id": 40,
+      "iteration": 2,
+      "reported_date": "2026-08-31",
+      "closed_date": "2026-09-08",
+      "assignee": "Janusz Hajda",
+      "detected_a_id": 24,
+      "detected_b_id": 23,
+      "fixed_a_id": 25,
+      "fixed_b_id": 26,
+      "comment": ""
+    },
+    {
+      "id": 11,
+      "defect_id": 55,
+      "iteration": 1,
+      "reported_date": "2026-10-02",
+      "closed_date": "2026-10-05",
+      "assignee": "Janusz Hajda / Michał Owieczko",
+      "detected_a_id": 28,
+      "detected_b_id": 31,
+      "fixed_a_id": 32,
+      "fixed_b_id": 27,
+      "comment": ""
+    },
+    {
+      "id": 12,
+      "defect_id": 55,
+      "iteration": 2,
+      "reported_date": "2026-10-06",
+      "closed_date": "2026-10-06",
+      "assignee": "Janusz Hajda / Michał Owieczko",
+      "detected_a_id": 32,
+      "detected_b_id": 27,
+      "fixed_a_id": 33,
+      "fixed_b_id": 27,
+      "comment": ""
+    },
+    {
+      "id": 13,
+      "defect_id": 55,
+      "iteration": 3,
+      "reported_date": "2026-10-06",
+      "closed_date": "2026-10-06",
+      "assignee": "Janusz Hajda / Michał Owieczko",
+      "detected_a_id": 33,
+      "detected_b_id": 27,
+      "fixed_a_id": 34,
+      "fixed_b_id": 27,
+      "comment": ""
+    },
+    {
+      "id": 14,
+      "defect_id": 55,
+      "iteration": 4,
+      "reported_date": "2026-10-06",
+      "closed_date": "2026-10-06",
+      "assignee": "Janusz Hajda / Michał Owieczko",
+      "detected_a_id": 34,
+      "detected_b_id": 27,
+      "fixed_a_id": 35,
+      "fixed_b_id": 27,
+      "comment": ""
+    },
+    {
+      "id": 15,
+      "defect_id": 62,
+      "iteration": 1,
+      "reported_date": "2026-10-08",
+      "closed_date": "2026-10-21",
+      "assignee": "Janusz Hajda",
+      "detected_a_id": 35,
+      "detected_b_id": 27,
+      "fixed_a_id": 38,
+      "fixed_b_id": 27,
+      "comment": "Przy 11Hz PLC B jest na skraju i miga stan ULK"
+    },
+    {
+      "id": 16,
+      "defect_id": 62,
+      "iteration": 2,
+      "reported_date": "2026-10-08",
+      "closed_date": "2026-11-09",
+      "assignee": "Michał Owieczko",
+      "detected_a_id": 38,
+      "detected_b_id": 27,
+      "fixed_a_id": 38,
+      "fixed_b_id": null,
+      "comment": "Przy 11Hz PLC B jest na skraju i miga stan ULK"
+    }
+  ],
+  "test_run_defects": [
+    {
+      "test_run_id": 40,
+      "defect_id": 39,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 41,
+      "defect_id": 40,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 41,
+      "defect_id": 41,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 42,
+      "defect_id": 41,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 43,
+      "defect_id": 42,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 44,
+      "defect_id": 43,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 44,
+      "defect_id": 44,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 44,
+      "defect_id": 45,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 47,
+      "defect_id": 46,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 49,
+      "defect_id": 47,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 50,
+      "defect_id": 47,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 51,
+      "defect_id": 48,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 52,
+      "defect_id": 50,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 54,
+      "defect_id": 49,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 56,
+      "defect_id": 51,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 58,
+      "defect_id": 52,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 59,
+      "defect_id": 53,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 61,
+      "defect_id": 54,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 62,
+      "defect_id": 55,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 63,
+      "defect_id": 55,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 64,
+      "defect_id": 55,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 65,
+      "defect_id": 55,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 66,
+      "defect_id": 58,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 66,
+      "defect_id": 59,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 67,
+      "defect_id": 56,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 67,
+      "defect_id": 57,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 68,
+      "defect_id": 61,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 68,
+      "defect_id": 62,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 68,
+      "defect_id": 60,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 68,
+      "defect_id": 63,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 69,
+      "defect_id": 70,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 69,
+      "defect_id": 60,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 69,
+      "defect_id": 63,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 70,
+      "defect_id": 71,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 70,
+      "defect_id": 72,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 71,
+      "defect_id": 72,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 71,
+      "defect_id": 73,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 72,
+      "defect_id": 74,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 74,
+      "defect_id": 65,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 74,
+      "defect_id": 64,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 74,
+      "defect_id": 66,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 75,
+      "defect_id": 67,
+      "link_type": "Usterka"
+    },
+    {
+      "test_run_id": 75,
+      "defect_id": 68,
+      "link_type": "Spostrzeżenie"
+    },
+    {
+      "test_run_id": 76,
+      "defect_id": 69,
+      "link_type": "Spostrzeżenie"
+    }
+  ],
+  "definitions": [
+    {
+      "id": 1,
+      "abbr": "PLCA",
+      "explanation": "Sterownik programowalny PLC kanału A"
+    },
+    {
+      "id": 2,
+      "abbr": "PLCB",
+      "explanation": "Sterownik programowalny PLC kanału B"
+    },
+    {
+      "id": 3,
+      "abbr": "UZK",
+      "explanation": "Urządzenie Zdalnej Kontroli / interfejs operatorski"
+    },
+    {
+      "id": 4,
+      "abbr": "ULK",
+      "explanation": "Układ Lokalnej Kontroli (przełączniki A/R, W/Z)"
+    },
+    {
+      "id": 5,
+      "abbr": "PMU",
+      "explanation": "Jednostka zarządzania zasilaniem / pomiarowa (Power Management Unit)"
+    },
+    {
+      "id": 6,
+      "abbr": "FSE",
+      "explanation": "Protokół komunikacyjny FSE"
+    },
+    {
+      "id": 7,
+      "abbr": "FAdC",
+      "explanation": "Licznik osi (Frauscher Axle Counter)"
+    },
+    {
+      "id": 8,
+      "abbr": "DTR",
+      "explanation": "Dokumentacja Techniczno-Ruchowa"
+    },
+    {
+      "id": 9,
+      "abbr": "CRC32",
+      "explanation": "32-bitowa suma kontrolna (Cyclic Redundancy Check)"
+    },
+    {
+      "id": 10,
+      "abbr": "JH",
+      "explanation": "Janusz Hajda (programista)"
+    },
+    {
+      "id": 11,
+      "abbr": "MO",
+      "explanation": "Michał Owieczko (programista)"
+    }
+  ],
+  "attachments": [
+    {
+      "id": 19,
+      "entity_type": "test_run",
+      "entity_id": 55,
+      "filename": "init1.png",
+      "stored_name": "test_run_55_b44c4f35.png",
+      "mime_type": "image/png",
+      "caption": "",
+      "uploaded_at": "2026-12-23 09:24:36",
+      "log_group": "sec_10"
+    },
+    {
+      "id": 20,
+      "entity_type": "test_run",
+      "entity_id": 55,
+      "filename": "init2.png",
+      "stored_name": "test_run_55_1948378e.png",
+      "mime_type": "image/png",
+      "caption": "",
+      "uploaded_at": "2026-12-23 09:24:36",
+      "log_group": "sec_10"
+    },
+    {
+      "id": 21,
+      "entity_type": "test_run",
+      "entity_id": 55,
+      "filename": "ostrzegania.png",
+      "stored_name": "test_run_55_988491d5.png",
+      "mime_type": "image/png",
+      "caption": "",
+      "uploaded_at": "2026-12-23 09:24:36",
+      "log_group": "sec_10"
+    },
+    {
+      "id": 22,
+      "entity_type": "test_run",
+      "entity_id": 55,
+      "filename": "loga/20260929_09.csv",
+      "stored_name": "test_run_55_05de1af8.csv",
+      "mime_type": "text/csv",
+      "caption": "",
+      "uploaded_at": "2026-12-23 09:24:36",
+      "log_group": "sec_10"
+    },
+    {
+      "id": 23,
+      "entity_type": "test_run",
+      "entity_id": 55,
+      "filename": "loga/20260929_10.csv",
+      "stored_name": "test_run_55_570b8200.csv",
+      "mime_type": "text/csv",
+      "caption": "",
+      "uploaded_at": "2026-12-23 09:24:36",
+      "log_group": "sec_10"
+    },
+    {
+      "id": 24,
+      "entity_type": "test_run",
+      "entity_id": 55,
+      "filename": "logb/2026-9-29_10.csv",
+      "stored_name": "test_run_55_f8665498.csv",
+      "mime_type": "text/csv",
+      "caption": "",
+      "uploaded_at": "2026-12-23 09:24:36",
+      "log_group": "sec_10"
+    },
+    {
+      "id": 25,
+      "entity_type": "test_run",
+      "entity_id": 55,
+      "filename": "logb/2026-9-29_9.csv",
+      "stored_name": "test_run_55_01dcb86e.csv",
+      "mime_type": "text/csv",
+      "caption": "",
+      "uploaded_at": "2026-12-23 09:24:36",
+      "log_group": "sec_10"
+    },
+    {
+      "id": 26,
+      "entity_type": "test_run",
+      "entity_id": 55,
+      "filename": "czuwania.png",
+      "stored_name": "test_run_55_da81c0af.png",
+      "mime_type": "image/png",
+      "caption": "",
+      "uploaded_at": "2026-12-23 09:24:36",
+      "log_group": "sec_10"
+    },
+    {
+      "id": 27,
+      "entity_type": "test_run",
+      "entity_id": 55,
+      "filename": "init_czuwanie_ostrzeganie.pcapng",
+      "stored_name": "test_run_55_dcf4effa.pcapng",
+      "mime_type": "application/octet-stream",
+      "caption": "",
+      "uploaded_at": "2026-12-23 09:24:36",
+      "log_group": "sec_10"
+    }
+  ],
+  "log_sections": [
+    {
+      "id": 5,
+      "test_run_id": 58,
+      "title": "",
+      "sort_order": 1
+    },
+    {
+      "id": 10,
+      "test_run_id": 55,
+      "title": "",
+      "sort_order": 1
+    }
+  ]
+}
