@@ -118,6 +118,8 @@ sequelize.query('ALTER TABLE software_files ADD COLUMN is_deleted TINYINT(1) DEF
 sequelize.query('ALTER TABLE software_files ADD COLUMN deleted_at DATETIME DEFAULT NULL').catch(() => {});
 sequelize.query('ALTER TABLE software_iterations ADD COLUMN is_deleted TINYINT(1) DEFAULT 0').catch(() => {});
 sequelize.query('ALTER TABLE software_iterations ADD COLUMN deleted_at DATETIME DEFAULT NULL').catch(() => {});
+sequelize.query('ALTER TABLE clients ADD COLUMN coordinate_x DECIMAL(10,6) DEFAULT NULL').catch(() => {});
+sequelize.query('ALTER TABLE clients ADD COLUMN coordinate_y DECIMAL(10,6) DEFAULT NULL').catch(() => {});
 
 // Automatyczna synchronizacja statusów produktów i dat z powiązanych zamówień dla istniejących rekordów
 async function syncExistingProductsFromOrders() {

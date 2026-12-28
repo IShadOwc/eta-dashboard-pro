@@ -174,7 +174,7 @@ const MainLayout = () => {
               <span className="text-xl font-bold text-primary-600 dark:text-primary-400 whitespace-nowrap tracking-wide">DASHBOARD</span>
             </div>
             
-            <nav className="flex-1 overflow-y-auto py-4">
+            <nav className="flex-1 overflow-y-auto py-4 no-scrollbar">
               <ul className="space-y-1 px-2">
                 {navItems.map((item) => {
                   const isActive = location.pathname === item.path;

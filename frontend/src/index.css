@@ -20,6 +20,15 @@ html {
   transition: font-size 0.3s ease-in-out;
 }
 
+/* Ukryty pasek przewijania (scroll nadal działa kółkiem myszy / dotykiem) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }

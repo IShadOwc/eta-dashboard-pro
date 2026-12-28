@@ -230,11 +230,39 @@ const ClientDetailsDrawer = ({ isOpen, onClose, client, onEdit, onDelete }) => {
                   <div className="pt-2 border-t border-neutral-200/60 dark:border-neutral-800">
                     <div className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 mb-0.5 flex items-center gap-1.5">
                       <MapPin size={13} className="text-neutral-400" />
-                      Adres
+                      Adres i lokalizacja
                     </div>
                     <div className="font-medium text-neutral-800 dark:text-neutral-200">
                       {[client.city, client.address].filter(Boolean).join(', ') || '-'}
                     </div>
+                    {client.coordinate_x != null && client.coordinate_y != null ? (
+                      <div className="mt-2 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+                          {client.coordinate_x}, {client.coordinate_y}
+                        </span>
+                        <button
+                          onClick={() => {
+                            onClose();
+                            navigate('/map', { state: { focusClientId: client.id } });
+                          }}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:hover:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition-colors cursor-pointer"
+                        >
+                          <MapPin size={12} />
+                          Pokaż na mapie
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => {
+                          onClose();
+                          navigate('/map', { state: { placeClientId: client.id } });
+                        }}
+                        className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-neutral-100 hover:bg-emerald-50 text-neutral-600 hover:text-emerald-700 dark:bg-neutral-800 dark:hover:bg-emerald-900/30 dark:text-neutral-300 dark:hover:text-emerald-300 border border-neutral-200 dark:border-neutral-700 transition-colors cursor-pointer"
+                      >
+                        <MapPin size={12} />
+                        Ustaw lokalizację na mapie
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

@@ -46,6 +46,14 @@ const Client = sequelize.define('Client', {
   type: {
     type: DataTypes.ENUM('klient', 'odbiorca'),
     defaultValue: 'klient',
+  },
+  coordinate_x: {
+    type: DataTypes.DECIMAL(10, 6),
+    allowNull: true,
+  },
+  coordinate_y: {
+    type: DataTypes.DECIMAL(10, 6),
+    allowNull: true,
   }
 }, {
   tableName: 'clients',

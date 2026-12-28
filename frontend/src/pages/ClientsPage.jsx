@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Search, Plus, Edit2, Trash2, Users, Copy, FileText, ShoppingCart, Mail, Send, Lock } from 'lucide-react';
+import { useSearchParams, useNavigate } from 'react-router-dom';
+import { Search, Plus, Edit2, Trash2, Users, Copy, FileText, ShoppingCart, Mail, Send, Lock, MapPin } from 'lucide-react';
 import api from '../api/axios';
 import useAuthStore from '../store/authStore';
 import toast from 'react-hot-toast';
@@ -9,6 +9,7 @@ import GlobalDeleteConfirmationModal from '../components/GlobalDeleteConfirmatio
 import ClientDetailsDrawer from '../components/ClientDetailsDrawer';
 
 const ClientsPage = () => {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -223,6 +224,23 @@ const ClientsPage = () => {
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex justify-end gap-2" onClick={(e) => e.stopPropagation()}>
+                        {client.coordinate_x != null && client.coordinate_y != null ? (
+                          <button
+                            onClick={() => navigate('/map', { state: { focusClientId: client.id } })}
+                            className="p-1.5 rounded transition-colors text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-900/30"
+                            title="Pokaż na mapie"
+                          >
+                            <MapPin size={18} />
+                          </button>
+                        ) : (
+                          <button
+                            onClick={() => navigate('/map', { state: { placeClientId: client.id } })}
+                            className="p-1.5 rounded transition-colors text-neutral-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/30"
+                            title="Ustaw znacznik na mapie"
+                          >
+                            <MapPin size={18} />
+                          </button>
+                        )}
                         <button
                           onClick={() => { if (!isLocked) handleEdit(client); }}
                           disabled={isLocked}
@@ -305,6 +323,19 @@ const ClientsPage = () => {
             onClick={() => handleRowClick(contextMenu.client)}
           >
             <ShoppingCart size={16} /> Zamówienia
+          </button>
+          <button
+            className="w-full text-left px-4 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-700 flex items-center gap-2 text-emerald-600 dark:text-emerald-400"
+            onClick={() => {
+              const hasCoords = contextMenu.client.coordinate_x != null && contextMenu.client.coordinate_y != null;
+              navigate('/map', {
+                state: hasCoords
+                  ? { focusClientId: contextMenu.client.id }
+                  : { placeClientId: contextMenu.client.id }
+              });
+            }}
+          >
+            <MapPin size={16} /> {contextMenu.client.coordinate_x != null && contextMenu.client.coordinate_y != null ? 'Pokaż na mapie' : 'Ustaw na mapie'}
           </button>
           <button
             className="w-full text-left px-4 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-700 flex items-center gap-2 text-neutral-700 dark:text-neutral-300"
