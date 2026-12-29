@@ -265,7 +265,8 @@ export const validatePasswordStrength = (password, isAdmin = false) => {
  * Biała lista bezpiecznych rozszerzeń plików (biurowe, obrazy, wideo, projekty 3D/CAD, elektronika, firmware, archiwa)
  */
 export const ALLOWED_UPLOAD_EXTENSIONS = new Set([
-  '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.xlsm', '.ppt', '.pptx',
+  '.pdf', '.doc', '.docx', '.docm', '.dot', '.dotx', '.xls', '.xlsx', '.xlsm', '.xlsb', '.ppt', '.pptx', '.pptm',
+  '.vsd', '.vsdx', '.mpp', '.pod', '.gan',
   '.odt', '.ods', '.odp', '.csv', '.txt', '.rtf', '.md', '.json', '.xml',
   '.yaml', '.yml', '.eml', '.msg', '.log', '.ini', '.cfg', '.conf',
   '.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp', '.tif', '.tiff', '.ico', '.heic', '.svg',

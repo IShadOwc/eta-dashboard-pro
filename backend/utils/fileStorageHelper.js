@@ -11,8 +11,9 @@ export const ORDERS_UPLOADS_DIR = path.join(UPLOADS_ROOT, 'orders');
 export const PRODUCTS_UPLOADS_DIR = path.join(UPLOADS_ROOT, 'products');
 export const ISSUES_UPLOADS_DIR = path.join(UPLOADS_ROOT, 'issues');
 export const SOFTWARE_UPLOADS_DIR = path.join(UPLOADS_ROOT, 'software');
+export const QA_UPLOADS_DIR = path.join(UPLOADS_ROOT, 'qa_tests');
 
-for (const dir of [UPLOADS_ROOT, ORDERS_UPLOADS_DIR, PRODUCTS_UPLOADS_DIR, ISSUES_UPLOADS_DIR, SOFTWARE_UPLOADS_DIR]) {
+for (const dir of [UPLOADS_ROOT, ORDERS_UPLOADS_DIR, PRODUCTS_UPLOADS_DIR, ISSUES_UPLOADS_DIR, SOFTWARE_UPLOADS_DIR, QA_UPLOADS_DIR]) {
   if (!fs.existsSync(dir)) {
     try { fs.mkdirSync(dir, { recursive: true }); } catch {}
   }
@@ -210,6 +211,105 @@ export function getProductFolderName(product) {
   const idPart = product?.id || '0';
   const namePart = product?.name || 'produkt';
   return sanitizeFolderName(`produkt_${idPart}_${namePart}`, `produkt_${idPart}`);
+}
+
+/**
+ * Zwraca czytelną nazwę folderu dla projektu testów QA (np. "project_2_Sowa-Iteracja_6").
+ */
+export function getQaProjectFolderName(projectOrId, projectName = null) {
+  const id = typeof projectOrId === 'object' && projectOrId !== null ? projectOrId.id : projectOrId;
+  const rawName = typeof projectOrId === 'object' && projectOrId !== null
+    ? (projectOrId.name || projectOrId.project_name || '')
+    : (projectName || '');
+  const idPart = id || '0';
+  const normalized = String(rawName).replace(/[–—]/g, '-');
+  const cleanName = sanitizeFolderName(normalized, '')
+    .replace(/_+-_+/g, '-')
+    .slice(0, 80)
+    .replace(/^[-_.]+|[-_.]+$/g, '');
+  return cleanName ? `project_${idPart}_${cleanName}` : `project_${idPart}`;
+}
+
+/**
+ * Znajduje wszystkie istniejące foldery w uploads/qa_tests przypisane do danego ID projektu
+ * (zarówno stary format "project_2", jak i nazwany "project_2_Sowa-Iteracja_6").
+ */
+export function findExistingQaProjectDirs(projectId) {
+  if (!projectId || !fs.existsSync(QA_UPLOADS_DIR)) return [];
+  const exact = `project_${projectId}`;
+  const prefix = `project_${projectId}_`;
+  try {
+    return fs.readdirSync(QA_UPLOADS_DIR, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && (e.name === exact || e.name.startsWith(prefix)))
+      .map((e) => path.join(QA_UPLOADS_DIR, e.name));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Zwraca docelową ścieżkę folderu projektu QA i automatycznie migruje/zmienia nazwę
+ * starego folderu (np. "project_2" -> "project_2_Sowa-Iteracja_6"), jeśli istnieje na dysku.
+ */
+export function syncQaProjectDir(project, { create = false } = {}) {
+  const pid = typeof project === 'object' && project !== null ? project.id : project;
+  const targetDir = path.join(QA_UPLOADS_DIR, getQaProjectFolderName(project));
+  const existingDirs = findExistingQaProjectDirs(pid);
+
+  for (const oldDir of existingDirs) {
+    if (path.resolve(oldDir) === path.resolve(targetDir)) continue;
+    try {
+      if (!fs.existsSync(targetDir)) {
+        fs.renameSync(oldDir, targetDir);
+        logger.info(`[QA Storage] Zmieniono nazwę folderu: ${path.basename(oldDir)} -> ${path.basename(targetDir)}`);
+      } else {
+        // Scal pliki ze starego folderu do docelowego i usuń pusty stary folder
+        for (const entry of fs.readdirSync(oldDir)) {
+          const src = path.join(oldDir, entry);
+          const dst = path.join(targetDir, entry);
+          if (!fs.existsSync(dst)) fs.renameSync(src, dst);
+        }
+        if (fs.readdirSync(oldDir).length === 0) fs.rmdirSync(oldDir);
+      }
+    } catch (err) {
+      logger.warn(`[QA Storage] Nie udało się przemianować ${path.basename(oldDir)} -> ${path.basename(targetDir)}: ${err.message}`);
+    }
+  }
+
+  if (create && !fs.existsSync(targetDir)) {
+    fs.mkdirSync(targetDir, { recursive: true });
+  }
+  return targetDir;
+}
+
+/**
+ * Rozwiązuje ścieżkę fizyczną załącznika QA (obsługuje zarówno nowy format nazwany, jak i stary "project_<id>").
+ */
+export function resolveQaAttachmentPath(att, project = null) {
+  if (!att?.stored_name) return '';
+  const pid = att.qa_project_id || project?.id;
+  if (project) {
+    const preferred = path.join(syncQaProjectDir(project), att.stored_name);
+    if (fs.existsSync(preferred)) return preferred;
+  }
+  const existingDirs = findExistingQaProjectDirs(pid);
+  for (const dir of existingDirs) {
+    const candidate = path.join(dir, att.stored_name);
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  const fallbackDir = project
+    ? path.join(QA_UPLOADS_DIR, getQaProjectFolderName(project))
+    : (existingDirs[0] || path.join(QA_UPLOADS_DIR, `project_${pid}`));
+  return path.join(fallbackDir, att.stored_name);
+}
+
+/**
+ * Usuwa z dysku wszystkie foldery projektu QA powiązane z danym ID.
+ */
+export function removeQaProjectDirs(projectId) {
+  for (const dir of findExistingQaProjectDirs(projectId)) {
+    try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* ignore */ }
+  }
 }
 
 /**

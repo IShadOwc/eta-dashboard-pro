@@ -855,7 +855,7 @@ const DocumentModal = ({ isOpen, onClose, documentId, folderId, onSuccess, onSwi
       fetchDocument();
       onSuccess();
     } catch (error) {
-      toast.error('Błąd wgrywania wersji');
+      toast.error(error.response?.data?.message || 'Błąd wgrywania wersji');
     } finally {
       setLoading(false);
     }
@@ -912,7 +912,7 @@ const DocumentModal = ({ isOpen, onClose, documentId, folderId, onSuccess, onSwi
         setNewVersionFile(null);
         await handleAction('ZGŁOSZONO DO WERYFIKACJI', 'Wgrano poprawiony plik i przekazano dokument do weryfikacji');
       } catch (err) {
-        toast.error('Błąd wgrywania pliku przed przekazaniem do weryfikacji');
+        toast.error(err.response?.data?.message || 'Błąd wgrywania pliku przed przekazaniem do weryfikacji');
         setLoading(false);
       }
       return;
@@ -941,7 +941,7 @@ const DocumentModal = ({ isOpen, onClose, documentId, folderId, onSuccess, onSwi
       setShowResubmitRejectedModal(false);
       await handleAction('ZGŁOSZONO DO WERYFIKACJI', 'Wgrano poprawiony plik po odrzuceniu i przekazano do weryfikacji');
     } catch (err) {
-      toast.error('Błąd wgrywania poprawionego pliku');
+      toast.error(err.response?.data?.message || 'Błąd wgrywania poprawionego pliku');
       setLoading(false);
     }
   };
@@ -979,7 +979,7 @@ const DocumentModal = ({ isOpen, onClose, documentId, folderId, onSuccess, onSwi
       fetchDocument();
       onSuccess();
     } catch (error) {
-      toast.error('Błąd wgrywania korekty');
+      toast.error(error.response?.data?.message || 'Błąd wgrywania korekty');
     } finally {
       setLoading(false);
     }
@@ -2078,14 +2078,16 @@ const DocumentModal = ({ isOpen, onClose, documentId, folderId, onSuccess, onSwi
                                 <FileDown size={14} /> Pobierz szablon
                               </button>
                             )}
-                            {docData?.status === 'ZATWIERDZONY' && (
+                            {!isLocked && docData?.status === 'ZATWIERDZONY' && (
                               <button onClick={() => correctionFileInputRef.current?.click()} className="text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-300 text-sm flex items-center gap-1 font-medium bg-orange-50 dark:bg-orange-900/20 px-2 py-1 rounded">
                                 <AlertCircle size={14} /> Wgraj poprawkę bez zmiany wersji
                               </button>
                             )}
-                            <button onClick={() => versionFileInputRef.current?.click()} className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 text-sm flex items-center gap-1 font-medium bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded">
-                              <Upload size={14} /> Wgraj aktualizację
-                            </button>
+                            {!isLocked && (canEdit || Number(user?.id) === Number(docData?.creator_id) || Number(user?.id) === Number(docData?.pm_id) || (user?.full_name && user.full_name === docData?.created_by) || (user?.username && user.username === docData?.created_by)) && (
+                              <button onClick={() => versionFileInputRef.current?.click()} className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 text-sm flex items-center gap-1 font-medium bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded">
+                                <Upload size={14} /> Wgraj aktualizację
+                              </button>
+                            )}
                           </div>
                           <input
                             type="file"

@@ -473,7 +473,7 @@ app.use('/uploads', protect, createProtectedUploadsMiddleware(path.join(process.
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/users', protect, (req, res, next) => { req.url = '/users'; authRoutes(req, res, next); });
-app.use('/api/documents', protect, requirePermission('documents'), documentsRoutes);
+app.use('/api/documents', protect, documentsRoutes);
 app.use('/api/clients', protect, clientsRoutes);
 app.use('/api/products', protect, requirePermission('products'), productsRoutes);
 app.use('/api/upload', protect, uploadRoutes);
@@ -617,10 +617,15 @@ app.post('/api/system/broadcast-update', protect, adminProtect, (req, res) => {
   }
 });
 
-// Globalny handler błędów (np. odrzucony plik z multerFileFilter)
+// Globalny handler błędów (np. odrzucony plik z multerFileFilter lub przekroczony rozmiar)
 app.use((err, req, res, next) => {
   if (err) {
     logger.error(`[HTTP Error] ${req.method} ${req.originalUrl}: ${err.message}`);
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(413).json({
+        message: 'Plik jest zbyt duży (przekroczono maksymalny dozwolony rozmiar).'
+      });
+    }
     const status = err.status || (err.message?.includes('Niedozwolony typ pliku') ? 400 : 500);
     return res.status(status).json({
       message: status === 400 ? err.message : 'Wystąpił błąd podczas przetwarzania żądania.'

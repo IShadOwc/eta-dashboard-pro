@@ -25,18 +25,19 @@ import User from '../models/User.js';
 import SoftwareProject from '../models/SoftwareProject.js';
 import SoftwareIteration from '../models/SoftwareIteration.js';
 import SoftwareFile from '../models/SoftwareFile.js';
-import AppNotification from '../models/AppNotification.js';
-import { sendEmail } from '../utils/mailer.js';
+import { sendNotification } from '../services/notificationService.js';
+import { sendDirectEmail } from '../services/emailService.js';
 import { generateIssueNumber } from './issues.js';
-import { findPhysicalFileForDbPath, UPLOADS_ROOT, SOFTWARE_UPLOADS_DIR } from '../utils/fileStorageHelper.js';
+import {
+  findPhysicalFileForDbPath, UPLOADS_ROOT, SOFTWARE_UPLOADS_DIR,
+  QA_UPLOADS_DIR, syncQaProjectDir, resolveQaAttachmentPath, removeQaProjectDirs,
+} from '../utils/fileStorageHelper.js';
 import { getVisibleUsersForModule } from '../utils/moduleUsersHelper.js';
 import logger from '../utils/logger.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 const router = express.Router();
 
-export const QA_UPLOADS_DIR = path.resolve(__dirname, '../uploads/qa_tests');
+export { QA_UPLOADS_DIR };
 if (!fs.existsSync(QA_UPLOADS_DIR)) fs.mkdirSync(QA_UPLOADS_DIR, { recursive: true });
 
 // ===================== Helpers =====================
@@ -86,13 +87,7 @@ const sanitizeRelPath = (raw) => {
   return parts.join('/') || 'zalacznik.bin';
 };
 
-const projectDir = (projectId) => {
-  const dir = path.join(QA_UPLOADS_DIR, `project_${projectId}`);
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  return dir;
-};
-
-const attachmentPath = (att) => path.join(projectDir(att.qa_project_id), att.stored_name);
+const attachmentPath = (att, project = null) => resolveQaAttachmentPath(att, project);
 
 const removeFileSafe = (p) => {
   try { if (p && fs.existsSync(p)) fs.unlinkSync(p); } catch { /* ignore */ }
@@ -182,20 +177,22 @@ const verInfo = (verMap, id) => {
   return v ? { num: v.version_num, label: v.label } : { num: null, label: null };
 };
 
-/** Wysyła powiadomienie (dzwonek) do użytkowników pasujących po full_name lub username. */
-const notifyUsersByName = async (namesStr, { title, message, type = 'info', link = '/tests', excludeUserId = null }) => {
+/** Wysyła powiadomienie (In-App + E-mail w szablonie ETA) do użytkowników pasujących po full_name, username lub email. */
+const notifyUsersByName = async (namesStr, { title, message, actionType = null, link = '/tests', excludeUserId = null }) => {
   const names = str(namesStr).split(/[,/]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
   if (!names.length) return;
   try {
-    const allUsers = await User.findAll({ attributes: ['id', 'username', 'full_name'], raw: true });
+    const allUsers = await User.findAll({ attributes: ['id', 'username', 'full_name', 'email'], raw: true });
     const targets = allUsers.filter((u) => {
       if (excludeUserId && u.id === excludeUserId) return false;
       const fn = (u.full_name || '').trim().toLowerCase();
       const un = (u.username || '').trim().toLowerCase();
-      return names.some((n) => n === fn || n === un);
+      const em = (u.email || '').trim().toLowerCase();
+      return names.some((n) => n === fn || n === un || (em && n === em));
     });
     for (const u of targets) {
-      await AppNotification.create({ user_id: u.id, title, message, type, link });
+      sendNotification(u.id, 'tests', actionType, title, message, link)
+        .catch((e) => logger.warn(`[QA notify] Błąd wysyłki powiadomienia do user #${u.id}: ${e.message}`));
     }
   } catch (e) {
     logger.warn('[QA notify] ' + e.message);
@@ -254,6 +251,7 @@ const autoSyncLinkedSoftwareFiles = async (project) => {
 
 /** Zwraca wszystkie dane projektu potrzebne do odświeżenia widoku (odpowiednik loadAll()). */
 const buildBundle = async (project) => {
+  syncQaProjectDir(project);
   await autoSyncLinkedSoftwareFiles(project).catch((e) => logger.warn('[QA auto-sync] ' + e.message));
   const pid = project.id;
   const data = await loadProjectData(pid);
@@ -539,6 +537,7 @@ router.put('/projects/:projectId', requireProject, handle(async (req, res) => {
   for (const f of PROJECT_ID_FIELDS) if (b[f] !== undefined) p[f] = nullableId(b[f]);
   if (b.name !== undefined && !str(b.name)) return res.status(400).json({ message: 'Nazwa projektu nie może być pusta.' });
   await p.save();
+  syncQaProjectDir(p);
   res.json(p);
 }));
 
@@ -559,7 +558,7 @@ router.delete('/projects/:projectId', requireProject, handle(async (req, res) =>
     await M.destroy({ where: { qa_project_id: pid } });
   }
   await req.qaProject.destroy();
-  try { fs.rmSync(path.join(QA_UPLOADS_DIR, `project_${pid}`), { recursive: true, force: true }); } catch { /* ignore */ }
+  removeQaProjectDirs(pid);
   res.json({ ok: true });
 }));
 
@@ -768,7 +767,7 @@ router.post('/projects/:projectId/defects', requireProject, handle(async (req, r
     await notifyUsersByName(defect.assignee, {
       title: `Nowy ticket QA #${defect.defect_number} (${defect.test_case})`,
       message: `${userName(req)} przypisał(a) Ci ${defect.defect_type.toLowerCase()} w "${p.name}": ${defect.description.slice(0, 120)}`,
-      type: defect.defect_type === 'Usterka' ? 'warning' : 'info',
+      actionType: 'qa_defect_assigned',
       link: `/tests?tab=tickets&ticketId=${defect.id}&projectId=${p.id}`,
       excludeUserId: req.user?.id,
     });
@@ -811,7 +810,7 @@ router.put('/defects/:id', handle(async (req, res) => {
     await notifyUsersByName(d.assignee, {
       title: `Przypisano ticket QA #${d.defect_number} (${d.test_case})`,
       message: `${userName(req)} przypisał(a) Ci zgłoszenie: ${d.description.slice(0, 120)}`,
-      type: 'info',
+      actionType: 'qa_defect_assigned',
       link: `/tests?tab=tickets&ticketId=${d.id}&projectId=${d.qa_project_id}`,
       excludeUserId: req.user?.id,
     });
@@ -823,7 +822,7 @@ router.put('/defects/:id', handle(async (req, res) => {
       await notifyUsersByName(tester, {
         title: `Ticket QA #${d.defect_number} gotowy do retestu`,
         message: `${userName(req)} oznaczył(a) zgłoszenie (${d.test_case}) jako naprawione.${d.dev_note ? ` Notatka: ${d.dev_note.slice(0, 100)}` : ''}`,
-        type: 'success',
+        actionType: 'qa_defect_retest',
         link: `/tests?tab=tickets&ticketId=${d.id}&projectId=${d.qa_project_id}`,
         excludeUserId: req.user?.id,
       });
@@ -855,6 +854,15 @@ router.post('/defects/:id/reopen', handle(async (req, res) => {
   d.fixed_b_id = null;
   d.comment = str(b.comment);
   await d.save();
+  if (d.assignee) {
+    await notifyUsersByName(d.assignee, {
+      title: `Ponownie otwarto ticket QA #${d.defect_number} (${d.test_case})`,
+      message: `${userName(req)} ponownie otworzył(a) zgłoszenie: ${d.description.slice(0, 120)}${d.comment ? ` (Komentarz: ${d.comment.slice(0, 100)})` : ''}`,
+      actionType: 'qa_defect_reopened',
+      link: `/tests?tab=tickets&ticketId=${d.id}&projectId=${d.qa_project_id}`,
+      excludeUserId: req.user?.id,
+    });
+  }
   res.status(201).json({ ok: true, archived_iteration: mx + 1 });
 }));
 
@@ -899,7 +907,7 @@ router.post('/defects/:id/comments', handle(async (req, res) => {
   await notifyUsersByName(recipients, {
     title: `Nowa wiadomość w tickecie QA #${d.defect_number} (${d.test_case})`,
     message: `${author}: ${message.slice(0, 140)}`,
-    type: 'info',
+    actionType: 'qa_defect_comment',
     link: `/tests?tab=tickets&ticketId=${d.id}&projectId=${d.qa_project_id}`,
     excludeUserId: req.user?.id,
   });
@@ -928,7 +936,17 @@ router.post('/defects/:id/issue', handle(async (req, res) => {
   const vtxt = (id) => (id && verMap.get(id) ? `v${verMap.get(id).version_num}` : '—');
   const assignedTo = str(b.assigned_to) || null;
   let assignedUser = null;
-  if (assignedTo) assignedUser = await User.findOne({ where: { username: assignedTo } });
+  if (assignedTo) {
+    assignedUser = await User.findOne({
+      where: {
+        [Op.or]: [
+          { username: assignedTo },
+          { full_name: assignedTo },
+          { email: assignedTo },
+        ],
+      },
+    });
+  }
 
   const description = [
     `[QA] ${d.defect_type} #${d.defect_number} – projekt testów: ${project?.name || ''}`,
@@ -955,20 +973,26 @@ router.post('/defects/:id/issue', handle(async (req, res) => {
   await d.save();
 
   if (assignedTo) {
-    let email = assignedUser?.email;
-    if (!email) email = assignedTo.includes('@') ? assignedTo : `${assignedTo}@etagliwice.pl`;
-    const html = `
-      <h2>Zgłoszenie z modułu Testy (QA) – Dashboard ETA</h2>
-      <p>Użytkownik <b>${userName(req)}</b> przekazał defekt z przebiegu testów i przypisał go do Ciebie.</p>
-      <table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse;">
-        <tr><th>Projekt testów</th><td>${project?.name || ''}</td></tr>
-        <tr><th>Defekt</th><td>${d.defect_type} #${d.defect_number} (${d.test_case})</td></tr>
-        <tr><th>Numer zgłoszenia</th><td>${issue.issue_number}</td></tr>
-      </table>
-      <h3>Opis:</h3><p>${String(d.description).replace(/</g, '&lt;')}</p>
-      <p><a href="${process.env.APP_URL || 'http://192.168.2.18:8000'}/issues">Przejdź do systemu Dashboard ETA</a></p>`;
-    sendEmail(email, `Nowa usterka z testów QA: ${project?.name || ''} #${d.defect_number}`, html)
-      .catch((e) => logger.error('[QA] Błąd wysyłki maila: ' + e.message));
+    const subject = `Nowa usterka z testów QA: ${project?.name || ''} #${d.defect_number}`.trim();
+    const text = [
+      `Użytkownik ${userName(req)} przekazał defekt z przebiegu testów i przypisał go do Ciebie.`,
+      '',
+      `Projekt testów: ${project?.name || '—'}`,
+      `Defekt: ${d.defect_type} #${d.defect_number} (${d.test_case})`,
+      `Numer zgłoszenia: ${issue.issue_number}`,
+      '',
+      `Opis:`,
+      String(d.description || 'Brak opisu'),
+    ].join('\n');
+
+    if (assignedUser) {
+      sendNotification(assignedUser.id, 'tests', 'qa_issue_created', subject, text, '/issues')
+        .catch((e) => logger.error('[QA] Błąd wysyłki powiadomienia: ' + e.message));
+    } else {
+      const email = assignedTo.includes('@') ? assignedTo : `${assignedTo}@etagliwice.pl`;
+      sendDirectEmail(email, subject, text, null, '/issues', 'tests', assignedTo)
+        .catch((e) => logger.error('[QA] Błąd wysyłki maila: ' + e.message));
+    }
   }
   res.status(201).json(issue);
 }));
@@ -1106,7 +1130,7 @@ router.post('/defects/:id/mark-retest', handle(async (req, res) => {
     await notifyUsersByName(tester, {
       title: `Ticket QA #${d.defect_number} gotowy do retestu`,
       message: `${userName(req)} oznaczył(a) zgłoszenie (${d.test_case}) jako naprawione.${d.dev_note ? ` Notatka: ${d.dev_note.slice(0, 100)}` : ''}`,
-      type: 'success',
+      actionType: 'qa_defect_retest',
       link: `/tests?tab=tickets&ticketId=${d.id}&projectId=${d.qa_project_id}`,
       excludeUserId: req.user?.id,
     });
@@ -1351,7 +1375,9 @@ router.post('/attachments', qaUpload.single('file'), handle(async (req, res) => 
   const origName = sanitizeRelPath(req.body?.rel_path || fixLatin1(f.originalname || 'zrzut.png'));
   const ext = path.extname(origName).toLowerCase().slice(0, 20);
   const storedName = `${et}_${eid}_${crypto.randomBytes(5).toString('hex')}${ext}`;
-  const dest = path.join(projectDir(entity.qa_project_id), storedName);
+  const qaProj = await loadProject(entity.qa_project_id);
+  const destDir = syncQaProjectDir(qaProj || entity.qa_project_id, { create: true });
+  const dest = path.join(destDir, storedName);
   fs.renameSync(f.path, dest);
   const att = await QaAttachment.create({
     qa_project_id: entity.qa_project_id, entity_type: et, entity_id: eid, filename: origName, stored_name: storedName,

@@ -38,6 +38,7 @@ const MODULE_CONFIG = {
   chat: { label: 'Czat', color: '#fdba74', bg: 'rgba(253, 186, 116, 0.15)', border: 'rgba(253, 186, 116, 0.35)' },
   orders: { label: 'Zamówienia', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)', border: 'rgba(245, 158, 11, 0.35)' },
   products: { label: 'Produkty', color: '#ea580c', bg: 'rgba(234, 88, 12, 0.15)', border: 'rgba(234, 88, 12, 0.35)' },
+  tests: { label: 'Testy (QA)', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)', border: 'rgba(56, 189, 248, 0.35)' },
   calendar: { label: 'Kalendarz', color: '#facc15', bg: 'rgba(250, 204, 21, 0.15)', border: 'rgba(250, 204, 21, 0.35)' },
   system: { label: 'Powiadomienie', color: '#f97316', bg: 'rgba(249, 115, 22, 0.15)', border: 'rgba(249, 115, 22, 0.35)' }
 };

@@ -11,13 +11,22 @@ import {
   QaDefectHistory, QaTestRunDefect, QaLogSection, QaAttachment, QaDefinition,
 } from '../models/QaModels.js';
 import sowaSeedData from './sowaSeedData.js';
+import { QA_UPLOADS_DIR, syncQaProjectDir } from '../utils/fileStorageHelper.js';
 import logger from '../utils/logger.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const QA_UPLOADS_DIR = path.resolve(__dirname, '../uploads/qa_tests');
 const SEED_ATT_DIR = path.join(QA_UPLOADS_DIR, '_seed_sowa');
+
+/** Migruje wszystkie istniejące foldery QA ze starego formatu project_<id> na project_<id>_<Nazwa>. */
+export const migrateQaProjectFolders = async () => {
+  try {
+    const projects = await QaProject.findAll({ attributes: ['id', 'name', 'project_name'], raw: true });
+    for (const p of projects) {
+      syncQaProjectDir(p);
+    }
+  } catch (err) {
+    logger.warn('[QA Storage] Błąd migracji nazw folderów QA: ' + err.message);
+  }
+};
 
 export const seedSowaIfNeeded = async () => {
   const data = sowaSeedData;
@@ -27,7 +36,10 @@ export const seedSowaIfNeeded = async () => {
   const targetName = `${settings.project_name || 'Sowa'} – Iteracja 6`;
 
   const existing = await QaProject.findOne({ where: { name: targetName } });
-  if (existing) return { imported: false, projectId: existing.id, reason: 'Projekt już istnieje.' };
+  if (existing) {
+    await migrateQaProjectFolders();
+    return { imported: false, projectId: existing.id, reason: 'Projekt już istnieje.' };
+  }
 
   const project = await QaProject.create({
     name: targetName,
@@ -173,8 +185,7 @@ export const seedSowaIfNeeded = async () => {
   }
 
   // 8. Załączniki
-  const destDir = path.join(QA_UPLOADS_DIR, `project_${project.id}`);
-  fs.mkdirSync(destDir, { recursive: true });
+  const destDir = syncQaProjectDir(project, { create: true });
   for (const a of data.attachments || []) {
     const newEntityId = a.entity_type === 'test_run' ? runMap.get(a.entity_id) : defMap.get(a.entity_id);
     if (!newEntityId) continue;
@@ -208,6 +219,7 @@ export const seedSowaIfNeeded = async () => {
     });
   }
 
+  await migrateQaProjectFolders();
   logger.success(`[QA Auto-Seed] Zaimportowano projekt "${targetName}" (ID=${project.id}): ${verMap.size} wersji, ${runMap.size} uruchomień, ${defMap.size} defektów.`);
   return { imported: true, projectId: project.id, name: targetName };
 };

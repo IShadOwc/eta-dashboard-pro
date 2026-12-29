@@ -14,10 +14,7 @@ import {
   QaProject, QaDefectHistory, QaAttachment, QaDefinition, QA_CLOSED_STATUSES,
 } from '../models/QaModels.js';
 import { loadProjectData, runQaAudit } from './qaAuditService.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const QA_UPLOADS_DIR = path.resolve(__dirname, '../uploads/qa_tests');
+import { resolveQaAttachmentPath } from '../utils/fileStorageHelper.js';
 
 const ETA_GREEN = '385723';
 const BORDER_HEX = '404040';
@@ -611,10 +608,9 @@ export const generateCombinedDocx = async (projectId, options = {}) => {
   // --- ZAŁĄCZNIKI DOWODOWE ---
   if (opt('include_attachments', true) && attachments.length) {
     pushHeading(mainBody, 'Załączniki dowodowe', 1);
-    const projFolder = path.join(QA_UPLOADS_DIR, `project_${projectId}`);
     for (const att of attachments) {
       const ext = path.extname(att.filename || '').toLowerCase();
-      const fpath = path.join(projFolder, att.stored_name);
+      const fpath = resolveQaAttachmentPath(att, project);
       const label = att.caption ? `${att.caption} (${att.filename})` : att.filename;
       if (IMAGE_EXTS.has(ext) && fs.existsSync(fpath)) {
         try {

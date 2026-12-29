@@ -23,6 +23,88 @@ const __dirname = path.dirname(__filename);
 
 const router = express.Router();
 
+// ==================== UPRAWNIENIA MODUŁU DOKUMENTY ====================
+const hasDocReadPermission = (user) => {
+  if (!user) return false;
+  if (user.is_admin) return true;
+  const perms = user.permissions || {};
+  const docPerms = perms.documents || {};
+  if (typeof docPerms.read === 'boolean') return docPerms.read;
+  if (perms._pages?.dashboard && typeof perms._pages.dashboard.documents === 'boolean') {
+    return perms._pages.dashboard.documents;
+  }
+  return false;
+};
+
+const hasDocWritePermission = (user) => {
+  if (!user) return false;
+  if (user.is_admin) return true;
+  const perms = user.permissions || {};
+  return Boolean(perms.documents?.write);
+};
+
+const isDocumentParticipant = (user, doc, roles = ['owner', 'pm']) => {
+  if (!user || !doc) return false;
+  if (user.is_admin) return true;
+  const uid = Number(user.id);
+  const checks = {
+    owner:
+      (doc.creator_id && Number(doc.creator_id) === uid) ||
+      (user.full_name && doc.created_by === user.full_name) ||
+      (user.username && doc.created_by === user.username),
+    pm: Boolean(doc.pm_id && Number(doc.pm_id) === uid),
+    reviewer: Boolean(doc.reviewer_id && Number(doc.reviewer_id) === uid),
+    approver: Boolean(doc.approver_id && Number(doc.approver_id) === uid)
+  };
+  return roles.some((r) => checks[r]);
+};
+
+// Każdy endpoint w /api/documents wymaga co najmniej uprawnienia odczytu.
+// Uprawnienie zapisu jest wymagane domyślnie dla mutacji, z wyjątkiem ścieżek współpracy/workflow
+// (propozycja korekty, komentarze, akcje przypisanego autora/weryfikatora/zatwierdzającego/PM),
+// które weryfikują uprawnienia indywidualnie na poziomie konkretnego dokumentu.
+const PARTICIPANT_OR_COLLAB_PATTERNS = [
+  { method: 'POST', regex: /^\/\d+\/versions\/correction\/?$/ },
+  { method: 'POST', regex: /^\/\d+\/request-correction\/?$/ },
+  { method: 'POST', regex: /^\/\d+\/versions\/?$/ },
+  { method: 'PUT', regex: /^\/\d+\/?$/ },
+  { method: 'POST', regex: /^\/\d+\/reject\/?$/ },
+  { method: 'PUT', regex: /^\/\d+\/acknowledge-update\/?$/ },
+  { method: 'PUT', regex: /^\/\d+\/clear-parent-update\/?$/ },
+  { method: 'POST', regex: /^\/\d+\/comments\/?$/ },
+  { method: 'PATCH', regex: /^\/\d+\/comments\/\d+\/status\/?$/ }
+];
+
+router.use((req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({ message: 'Brak autoryzacji' });
+  }
+  if (req.user.is_admin) {
+    return next();
+  }
+  if (!hasDocReadPermission(req.user)) {
+    logger.warn(`Odmowa dostępu do documents (read - ${req.method}) dla ${req.user.username}`);
+    return res.status(403).json({
+      message: 'Odmowa dostępu. Nie masz uprawnień do modułu Dokumenty.'
+    });
+  }
+  if (req.method === 'GET' || hasDocWritePermission(req.user)) {
+    return next();
+  }
+
+  const isAllowedCollabOrParticipantRoute = PARTICIPANT_OR_COLLAB_PATTERNS.some(
+    (p) => p.method === req.method && p.regex.test(req.path)
+  );
+  if (isAllowedCollabOrParticipantRoute) {
+    return next();
+  }
+
+  logger.warn(`Odmowa dostępu do documents (write - ${req.method} ${req.path}) dla ${req.user.username}`);
+  return res.status(403).json({
+    message: 'Odmowa dostępu. Nie masz uprawnień do zapisu w module Dokumenty.'
+  });
+});
+
 // Automatyczne upewnienie się, że tabela document_logs ma wymagane kolumny dla załączników
 const ensureDocLogColumns = async () => {
   try {
@@ -1156,6 +1238,10 @@ router.put('/:id', async (req, res) => {
     const doc = await Document.findByPk(req.params.id);
     if (!doc) return res.status(404).json({ message: 'Nie znaleziono' });
 
+    if (!hasDocWritePermission(req.user) && !isDocumentParticipant(req.user, doc, ['owner', 'pm', 'reviewer', 'approver'])) {
+      return res.status(403).json({ message: 'Brak uprawnień do modyfikacji tego dokumentu.' });
+    }
+
     const oldStatus = doc.status;
     const { status, action_user, action_note, ...updateData } = req.body;
 
@@ -1547,6 +1633,14 @@ router.post('/:id/reject', upload.single('file'), async (req, res) => {
       return res.status(404).json({ message: 'Nie znaleziono dokumentu' });
     }
 
+    if (!hasDocWritePermission(req.user) && !isDocumentParticipant(req.user, doc, ['reviewer', 'approver', 'pm'])) {
+      await t.rollback();
+      if (req.file?.path && fs.existsSync(req.file.path)) {
+        try { fs.unlinkSync(req.file.path); } catch {}
+      }
+      return res.status(403).json({ message: 'Brak uprawnień do odrzucenia tego dokumentu.' });
+    }
+
     const comment = (req.body.comment || req.body.action_note || '').trim();
     const oldStatus = doc.status;
     doc.status = 'ODRZUCONY';
@@ -1679,21 +1773,37 @@ router.get('/logs/:logId/download', async (req, res) => {
 // Dodanie nowej wersji
 router.post('/:id/versions', upload.single('file'), async (req, res) => {
   const t = await sequelize.transaction();
+  const cleanupTempUpload = () => {
+    if (req.file?.path && fs.existsSync(req.file.path)) {
+      try { fs.unlinkSync(req.file.path); } catch {}
+    }
+  };
+
   try {
-    if (!req.file) return res.status(400).json({ message: 'Brak pliku' });
+    if (!req.file) {
+      await t.rollback();
+      return res.status(400).json({ message: 'Brak pliku' });
+    }
 
     const doc = await Document.findByPk(req.params.id, { transaction: t });
     if (!doc) {
       await t.rollback();
+      cleanupTempUpload();
       return res.status(404).json({ message: 'Nie znaleziono dokumentu' });
     }
 
+    if (!hasDocWritePermission(req.user) && !isDocumentParticipant(req.user, doc, ['owner', 'pm'])) {
+      await t.rollback();
+      cleanupTempUpload();
+      return res.status(403).json({ message: 'Brak uprawnień do wgrywania nowej wersji tego dokumentu.' });
+    }
+
     const oldDocNumber = doc.document_number;
-    let newVersionStr = doc.current_version;
+    let newVersionStr = (doc.current_version && String(doc.current_version).trim()) || 'v00';
 
     // Bump version if the current document is already approved
     if (doc.status === 'ZATWIERDZONY' || doc.status === 'ARCHIWUM') {
-      const match = doc.current_version.match(/v(\d+)/);
+      const match = String(newVersionStr).match(/v(\d+)/i);
       let nextNum = 1;
       if (match) {
         nextNum = parseInt(match[1], 10) + 1;
@@ -1703,9 +1813,11 @@ router.post('/:id/versions', upload.single('file'), async (req, res) => {
       doc.current_version = newVersionStr;
 
       if (doc.document_number) {
-        const baseNum = doc.document_number.split('v')[0];
+        const baseNum = doc.document_number.replace(/v\d+$/i, '');
         doc.document_number = `${baseNum}${newVersionStr}`;
       }
+    } else if (!doc.current_version) {
+      doc.current_version = newVersionStr;
     }
 
     // Upewnij się, że katalog istnieje (lub zaktualizuj nazwę katalogu ze starej wersji)
@@ -1713,7 +1825,8 @@ router.post('/:id/versions', upload.single('file'), async (req, res) => {
 
     const ext = path.extname(req.file.originalname) || '.docx';
     // Standardize file name: Single Source of Truth
-    const finalFileName = doc.document_number ? `${doc.document_number}${ext}` : req.file.filename;
+    const safeDocNum = doc.document_number ? doc.document_number.replace(/[\\/:*?"<>|]/g, '_') : null;
+    const finalFileName = safeDocNum ? `${safeDocNum}${ext}` : req.file.filename;
     const finalRelFilePath = `${categoryFolder}/${docFolder}/${finalFileName}`.replace(/\\/g, '/');
 
     // Starsze wersje w tej grupie (zastąpione) przechodzą w status 'draft' (Szkic)
@@ -1729,6 +1842,7 @@ router.post('/:id/versions', upload.single('file'), async (req, res) => {
     );
 
     const initialVersionStatus = mapDocStatusToVersionStatus(doc.status);
+    const uploaderName = req.body.created_by || req.user?.full_name || req.user?.username || 'System';
 
     doc.file_path = finalRelFilePath;
     doc.original_name = finalFileName;
@@ -1744,30 +1858,29 @@ router.post('/:id/versions', upload.single('file'), async (req, res) => {
       file_size: req.file.size,
       mime_type: req.file.mimetype,
       status: initialVersionStatus,
-      created_by: req.body.created_by || 'System'
+      created_by: uploaderName
     }, { transaction: t });
 
     await DocumentLog.create({
       document_id: doc.id,
       action: 'Aktualizacja pliku',
       description: `Zaktualizowano plik dla wersji: ${newVersionStr}`,
-      user_name: req.body.created_by || 'System'
+      user_name: uploaderName
     }, { transaction: t });
 
-    // Wyszukanie podrzędnych dokumentów i grupowanie powiadomień
+    // Wyszukanie podrzędnych dokumentów i oznaczenie jako wymagające aktualizacji
     const childDocs = await Document.findAll({
       where: { parent_document_id: doc.id },
       transaction: t
     });
 
+    const authorMap = {};
     if (childDocs && childDocs.length > 0) {
-      // Oznacz wszystkie podrzędne jako wymagające aktualizacji
       await Document.update(
         { needs_parent_update: true },
         { where: { parent_document_id: doc.id }, transaction: t }
       );
 
-      const authorMap = {};
       for (const child of childDocs) {
         if (child.creator_id) {
           if (!authorMap[child.creator_id]) {
@@ -1776,11 +1889,31 @@ router.post('/:id/versions', upload.single('file'), async (req, res) => {
           authorMap[child.creator_id].push(child);
         }
       }
+    }
 
+    await t.commit();
+
+    // AFTER COMMIT: Fizycznie przenieś plik z uploadu do docelowego folderu dokumentu
+    const tempUploadPath = req.file.path || path.join(DOCUMENTS_DIR, req.file.filename);
+    const destinationPath = path.join(targetDir, finalFileName);
+    try {
+      if (tempUploadPath !== destinationPath && fs.existsSync(tempUploadPath)) {
+        try {
+          fs.renameSync(tempUploadPath, destinationPath);
+        } catch (renameErr) {
+          fs.copyFileSync(tempUploadPath, destinationPath);
+          try { fs.unlinkSync(tempUploadPath); } catch {}
+        }
+      }
+    } catch (fsErr) {
+      logger.error(`Błąd przenoszenia pliku do folderu dokumentu:`, fsErr);
+    }
+
+    // Powiadomienia po zatwierdzeniu transakcji
+    try {
       for (const creatorId of Object.keys(authorMap)) {
         const docs = authorMap[creatorId];
         const docsListStr = docs.map(d => `- ${d.document_number || d.title}`).join('\n');
-        const count = docs.length;
 
         await sendNotification(
           creatorId,
@@ -1791,24 +1924,14 @@ router.post('/:id/versions', upload.single('file'), async (req, res) => {
           `/documents/${doc.id}`
         );
       }
-    }
-
-    await t.commit();
-
-    // AFTER COMMIT: Fizycznie przenieś plik z uploadu do docelowego folderu dokumentu
-    const tempUploadPath = path.join(DOCUMENTS_DIR, req.file.filename);
-    const destinationPath = path.join(targetDir, finalFileName);
-    try {
-      if (fs.existsSync(tempUploadPath)) {
-        fs.renameSync(tempUploadPath, destinationPath);
-      }
-    } catch (fsErr) {
-      logger.error(`Błąd przenoszenia pliku do folderu dokumentu:`, fsErr);
+    } catch (notifyErr) {
+      logger.error('Błąd wysyłania powiadomień po aktualizacji wersji:', notifyErr);
     }
 
     res.status(201).json(doc);
   } catch (error) {
     await t.rollback();
+    cleanupTempUpload();
     logger.error('Error adding version:', error);
     res.status(500).json({ message: 'Błąd nowej wersji', error: error.message });
   }
@@ -1817,21 +1940,37 @@ router.post('/:id/versions', upload.single('file'), async (req, res) => {
 // Zgłoszenie drobnej poprawki (uploaduje plik, ale nie podnosi wersji, czeka na akceptację admina)
 router.post('/:id/versions/correction', protect, upload.single('file'), async (req, res) => {
   const t = await sequelize.transaction();
-  try {
-    if (!req.file) return res.status(400).json({ message: 'Brak pliku' });
+  const cleanupTempUpload = () => {
+    if (req.file?.path && fs.existsSync(req.file.path)) {
+      try { fs.unlinkSync(req.file.path); } catch {}
+    }
+  };
 
-    const doc = await Document.findByPk(req.params.id);
-    if (!doc) return res.status(404).json({ message: 'Nie znaleziono dokumentu' });
+  try {
+    if (!req.file) {
+      await t.rollback();
+      return res.status(400).json({ message: 'Brak pliku' });
+    }
+
+    const doc = await Document.findByPk(req.params.id, { transaction: t });
+    if (!doc) {
+      await t.rollback();
+      cleanupTempUpload();
+      return res.status(404).json({ message: 'Nie znaleziono dokumentu' });
+    }
+
+    const currentVer = (doc.current_version && String(doc.current_version).trim()) || 'v00';
+    const uploaderName = req.body.created_by || req.user?.full_name || req.user?.username || 'Użytkownik';
 
     // Nie aktualizujemy samego pliku w głównym dokumencie! Tworzymy tylko pending version
     const version = await DocumentVersion.create({
       document_id: doc.id,
-      version_string: doc.current_version,
+      version_string: currentVer,
       file_path: req.file.filename, // trzymamy tymczasową nazwę multerową
       original_name: req.file.originalname,
       file_size: req.file.size,
       mime_type: req.file.mimetype,
-      created_by: req.body.created_by || req.user?.full_name || req.user?.username || 'System',
+      created_by: uploaderName,
       status: 'pending_correction',
       changelog: 'Oczekuje na akceptację przez administratora'
     }, { transaction: t });
@@ -1839,30 +1978,37 @@ router.post('/:id/versions/correction', protect, upload.single('file'), async (r
     await DocumentLog.create({
       document_id: doc.id,
       action: 'Zgłoszono korektę',
-      description: `Wgrano poprawiony plik dla wersji ${doc.current_version}. Oczekuje na zatwierdzenie admina.`,
-      user_name: req.body.created_by || req.user?.full_name || req.user?.username || 'Użytkownik'
+      description: `Wgrano poprawiony plik dla wersji ${currentVer}. Oczekuje na zatwierdzenie admina.`,
+      user_name: uploaderName
     }, { transaction: t });
 
-    const admins = await User.findAll({ where: { is_admin: true } });
-    const targetIds = new Set(admins.map(a => a.id));
-    if (doc.pm_id) targetIds.add(doc.pm_id);
-    if (doc.creator_id) targetIds.add(doc.creator_id);
+    await t.commit();
 
-    for (const adminId of targetIds) {
-      await sendNotification(
-        adminId,
-        'documents',
-        'info',
-        'Dokument wymaga potwierdzenia',
-        `Wgrano poprawiony plik do dokumentu ${doc.document_number}. Wymaga Twojego potwierdzenia.`,
-        `/documents?openDoc=${doc.id}`
-      );
+    // Powiadomienia po zatwierdzeniu transakcji (nie blokują transakcji DB)
+    try {
+      const admins = await User.findAll({ where: { is_admin: true } });
+      const targetIds = new Set(admins.map(a => a.id));
+      if (doc.pm_id) targetIds.add(doc.pm_id);
+      if (doc.creator_id) targetIds.add(doc.creator_id);
+
+      for (const adminId of targetIds) {
+        await sendNotification(
+          adminId,
+          'documents',
+          'info',
+          'Dokument wymaga potwierdzenia',
+          `Wgrano poprawiony plik do dokumentu ${doc.document_number || doc.title}. Wymaga Twojego potwierdzenia.`,
+          `/documents?openDoc=${doc.id}`
+        );
+      }
+    } catch (notifyErr) {
+      logger.error('Błąd wysyłania powiadomień po zgłoszeniu korekty:', notifyErr);
     }
 
-    await t.commit();
     res.status(201).json(version);
   } catch (error) {
     await t.rollback();
+    cleanupTempUpload();
     logger.error('Error adding correction:', error);
     res.status(500).json({ message: 'Błąd wgrywania korekty', error: error.message });
   }
@@ -2113,6 +2259,10 @@ router.put('/:id/acknowledge-update', async (req, res) => {
   try {
     const doc = await Document.findByPk(req.params.id);
     if (!doc) return res.status(404).json({ message: 'Nie znaleziono dokumentu' });
+
+    if (!hasDocWritePermission(req.user) && !isDocumentParticipant(req.user, doc, ['owner', 'pm'])) {
+      return res.status(403).json({ message: 'Brak uprawnień do wykonania tej operacji.' });
+    }
 
     doc.needs_parent_update = false;
     await doc.save();
@@ -2715,6 +2865,10 @@ router.put('/:id/clear-parent-update', async (req, res) => {
   try {
     const doc = await Document.findByPk(req.params.id);
     if (!doc) return res.status(404).json({ message: 'Nie znaleziono dokumentu' });
+
+    if (!hasDocWritePermission(req.user) && !isDocumentParticipant(req.user, doc, ['owner', 'pm'])) {
+      return res.status(403).json({ message: 'Brak uprawnień do wykonania tej operacji.' });
+    }
 
     await doc.update({ needs_parent_update: false });
     res.json({ message: 'Zaktualizowano status' });

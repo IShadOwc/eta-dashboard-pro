@@ -13,7 +13,9 @@ import Product from '../models/Product.js';
 import Issue from '../models/Issue.js';
 import User from '../models/User.js';
 import { protect } from '../middleware/authMiddleware.js';
-import { sendEmail } from '../utils/mailer.js';
+import { Op } from 'sequelize';
+import { sendNotification } from '../services/notificationService.js';
+import { sendDirectEmail } from '../services/emailService.js';
 import { generateIssueNumber } from './issues.js';
 import qaRoutes from './qa.js';
 
@@ -455,43 +457,53 @@ router.post('/executions/:id/cases/:caseId/issue', protect, async (req, res) => 
     const issueNumber = await generateIssueNumber();
     const issueDescription = `Zgłoszenie z testu weryfikacyjnego: ${testCase.title}\n\nOczekiwany wynik: ${testCase.expected_result || 'Brak'}\n\nUwagi zgłaszającego: ${description || 'Brak'}`;
 
+    let assignedUser = null;
+    if (assigned_to) {
+      assignedUser = await User.findOne({
+        where: {
+          [Op.or]: [
+            { username: assigned_to },
+            { full_name: assigned_to },
+            { email: assigned_to },
+          ],
+        },
+      });
+    }
+
     const newIssue = await Issue.create({
       issue_number: issueNumber,
       product_id: execution.product_id,
       description: issueDescription,
       reported_by: req.user.full_name || req.user.username,
       assigned_to: assigned_to || null,
+      assigned_to_id: assignedUser?.id || null,
       status: 'Nowe zgłoszenie',
       priority: 'Wysoki'
     });
 
-    // Send email notification if assigned_to is provided
+    // Send notification + styled ETA email if assigned_to is provided
     if (assigned_to) {
-      const assignedUser = await User.findOne({ where: { username: assigned_to } });
-      // Construct email, default to username@etagliwice.pl if no email column exists or if it lacks @
-      let emailAddress = assignedUser?.email;
-      if (!emailAddress && assigned_to.includes('@')) emailAddress = assigned_to;
-      if (!emailAddress && !assigned_to.includes('@')) emailAddress = `${assigned_to}@etagliwice.pl`;
+      const reporterName = req.user.full_name || req.user.username;
+      const subject = `Nowa usterka z testu: ${execution.product?.name || ''}`.trim();
+      const text = [
+        `Użytkownik ${reporterName} zgłosił usterkę z poziomu testu weryfikacyjnego i przypisał ją do Ciebie.`,
+        '',
+        `Testowany produkt: ${execution.product?.name || '—'} (SN: ${execution.product?.serial_number || '-'})`,
+        `Krok testowy: ${testCase.title}`,
+        `Numer zgłoszenia: ${issueNumber}`,
+        `Zgłaszający: ${reporterName}`,
+        '',
+        `Opis usterki:`,
+        description || 'Brak dodatkowego opisu',
+      ].join('\n');
 
-      if (emailAddress) {
-        const subject = `Nowa Usterka z Testu: ${execution.product?.name}`;
-        const html = `
-          <h2>Zgłoszenie Usterki - Dashboard ETA</h2>
-          <p>Witaj,</p>
-          <p>Użytkownik <b>${req.user.full_name || req.user.username}</b> zgłosił usterkę z poziomu testu weryfikacyjnego i przypisał ją do Ciebie.</p>
-          <br/>
-          <table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse;">
-            <tr><th>Testowany Produkt</th><td>${execution.product?.name} (SN: ${execution.product?.serial_number || '-'})</td></tr>
-            <tr><th>Krok testowy</th><td>${testCase.title}</td></tr>
-            <tr><th>Zgłaszający</th><td>${req.user.full_name || req.user.username}</td></tr>
-          </table>
-          <br/>
-          <h3>Opis usterki:</h3>
-          <p>${description || 'Brak dodatkowego opisu'}</p>
-          <p><a href="${process.env.APP_URL || 'http://192.168.2.18:8000'}/issues">Przejdź do systemu Dashboard ETA</a></p>
-        `;
-        // Nie blokujemy odpowiedzi API wysyłaniem maila
-        sendEmail(emailAddress, subject, html).catch(err => console.error('Błąd wysyłki asynchronicznego maila:', err));
+      if (assignedUser) {
+        sendNotification(assignedUser.id, 'tests', 'test_issue_created', subject, text, '/issues')
+          .catch(err => console.error('Błąd wysyłki powiadomienia z testu:', err));
+      } else {
+        const emailAddress = assigned_to.includes('@') ? assigned_to : `${assigned_to}@etagliwice.pl`;
+        sendDirectEmail(emailAddress, subject, text, null, '/issues', 'tests', assigned_to)
+          .catch(err => console.error('Błąd wysyłki asynchronicznego maila:', err));
       }
     }
 

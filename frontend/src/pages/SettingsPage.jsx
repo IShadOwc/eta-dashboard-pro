@@ -1041,6 +1041,17 @@ const SettingsPage = () => {
                         </td>
                       </tr>
 
+                      {/* Testy (QA) */}
+                      <tr>
+                        <td className="px-4 py-3 font-medium text-neutral-900 dark:text-neutral-100">Testy (QA)</td>
+                        <td className="px-4 py-3 text-center">
+                          <input type="checkbox" checked={getNotifPref('tests', null, 'inApp')} onChange={() => toggleNotifPref('tests', null, 'inApp')} className="w-4 h-4 text-primary-600 bg-white border-neutral-300 rounded focus:ring-primary-500" />
+                        </td>
+                        <td className="px-4 py-3 text-center">
+                          <input type="checkbox" checked={getNotifPref('tests', null, 'email')} onChange={() => toggleNotifPref('tests', null, 'email')} className="w-4 h-4 text-primary-600 bg-white border-neutral-300 rounded focus:ring-primary-500" />
+                        </td>
+                      </tr>
+
                       {/* Dokumenty - Autor */}
                       <tr>
                         <td className="px-4 py-3 pl-8 text-neutral-700 dark:text-neutral-300">
