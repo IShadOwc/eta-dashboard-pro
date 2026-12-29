@@ -22,7 +22,7 @@ export const getVisibleUsersForModule = async (moduleKey = '') => {
     const allowedIds = Array.isArray(map?.[moduleKey]) ? map[moduleKey].map(Number).filter(Boolean) : [];
     if (!allowedIds.length) return allUsers;
     const allowedSet = new Set(allowedIds);
-    return allUsers.filter((u) => allowedSet.has(u.id));
+    return allUsers.filter((u) => allowedSet.has(Number(u.id)));
   } catch {
     return allUsers;
   }

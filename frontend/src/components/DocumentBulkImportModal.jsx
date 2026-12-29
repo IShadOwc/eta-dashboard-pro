@@ -39,7 +39,7 @@ const DocumentBulkImportModal = ({ isOpen, onClose, folderId, folders, onSuccess
 
   const fetchUsers = async () => {
     try {
-      const res = await api.get('/auth/users');
+      const res = await api.get('/auth/users?module=documents');
       setUsers(res.data);
     } catch (e) {
       setUsers([]);

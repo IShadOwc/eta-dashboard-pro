@@ -108,7 +108,7 @@ const IssueModal = ({ isOpen, onClose, issueId, onSuccess, isReadOnly = false, i
       const [pRes, cRes, uRes] = await Promise.all([
         api.get('/products'),
         api.get('/clients'),
-        api.get('/auth/users').catch(() => ({ data: [] }))
+        api.get('/auth/users?module=issues').catch(() => ({ data: [] }))
       ]);
       setProducts(pRes.data || []);
       setClients(cRes.data || []);

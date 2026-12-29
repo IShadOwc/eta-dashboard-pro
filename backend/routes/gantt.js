@@ -4,6 +4,7 @@ import GanttTask from '../models/GanttTask.js';
 import GanttLink from '../models/GanttLink.js';
 import Document from '../models/Document.js';
 import User from '../models/User.js';
+import { getVisibleUsersForModule } from '../utils/moduleUsersHelper.js';
 import { trashGanttTask, trashGanttProject } from '../services/trashService.js';
 
 const router = express.Router();
@@ -222,7 +223,7 @@ router.delete('/link/:id', async (req, res) => {
 // GET all users (for assignment)
 router.get('/users', async (req, res) => {
   try {
-    const users = await User.findAll({ attributes: ['id', 'username', 'email'], order: [['username', 'ASC']] });
+    const users = await getVisibleUsersForModule('gantt');
     res.json(users);
   } catch (error) {
     res.status(500).json({ message: 'Błąd: ' + error.message });

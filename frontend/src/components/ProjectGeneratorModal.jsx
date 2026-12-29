@@ -61,7 +61,7 @@ const ProjectGeneratorModal = ({ isOpen, onClose, onSuccess, currentFolderId }) 
       setLoading(true);
       const [tplRes, userRes] = await Promise.all([
         api.get('/documents/generator/templates'),
-        api.get('/auth/users').catch(() => ({ data: [] }))
+        api.get('/auth/users?module=documents').catch(() => ({ data: [] }))
       ]);
       const tpls = tplRes.data || [];
       setTemplates(tpls);

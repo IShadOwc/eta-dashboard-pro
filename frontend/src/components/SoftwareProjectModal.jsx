@@ -77,7 +77,7 @@ const SoftwareProjectModal = ({ isOpen, onClose, onSave, initialData }) => {
       const fetchUsers = async () => {
         try {
           const headers = { Authorization: `Bearer ${localStorage.getItem('token')}` };
-          const res = await axios.get(`${API_URL}/admin/users`, { headers });
+          const res = await axios.get(`${API_URL}/auth/users?module=software`, { headers });
           setUsers(res.data);
         } catch (error) {
           console.error('Błąd pobierania użytkowników', error);
@@ -357,7 +357,7 @@ const SoftwareProjectModal = ({ isOpen, onClose, onSave, initialData }) => {
                   >
                     <option value="">— brak —</option>
                     {users.map(u => (
-                      <option key={u.id} value={u.id}>{u.username}</option>
+                      <option key={u.id} value={u.id}>{u.full_name || u.username}</option>
                     ))}
                   </select>
                 </div>
@@ -374,7 +374,7 @@ const SoftwareProjectModal = ({ isOpen, onClose, onSave, initialData }) => {
                   >
                     <option value="">— brak —</option>
                     {users.map(u => (
-                      <option key={u.id} value={u.id}>{u.username}</option>
+                      <option key={u.id} value={u.id}>{u.full_name || u.username}</option>
                     ))}
                   </select>
                 </div>

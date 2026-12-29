@@ -271,7 +271,7 @@ const DocumentModal = ({ isOpen, onClose, documentId, folderId, onSuccess, onSwi
     try {
       const [foldersRes, usersRes, docsRes] = await Promise.allSettled([
         api.get('/documents/folders'),
-        api.get('/auth/users'),
+        api.get('/auth/users?module=documents'),
         api.get('/documents')
       ]);
       if (foldersRes.status === 'fulfilled') setFolders(foldersRes.value.data);
